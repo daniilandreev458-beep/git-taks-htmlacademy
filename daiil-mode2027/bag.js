@@ -1,5 +1,5 @@
 const storageKey = 'daiil.mode2027.cart';
-const supportEmail = 'daiilandreev2927@gmail.com';
+const supportEmail = 'daniilmode2027@gmail.com';
 const bagCount = document.querySelector('#bag-count');
 const countLabel = document.querySelector('#bag-count-label');
 const itemsContainer = document.querySelector('#bag-items');

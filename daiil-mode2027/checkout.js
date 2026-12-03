@@ -1,5 +1,5 @@
 const cartKey = 'daiil.mode2027.cart';
-const supportEmail = 'daiilandreev2927@gmail.com';
+const supportEmail = 'daniilmode2027@gmail.com';
 const form = document.querySelector('#customer-form');
 const itemsNode = document.querySelector('#checkout-items');
 const totalNode = document.querySelector('#checkout-total');
