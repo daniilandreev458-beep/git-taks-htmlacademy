@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Оформление заказа daiil.mode2027.">
+  <title>Оформление заказа — daiil.mode2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bag-page-body checkout-page">
+  <header class="bag-topbar">
+    <a class="wordmark" href="index.html">daiil<span>.</span>mode2027</a>
+    <a class="back-to-shop" href="bag.html">← НАЗАД В СУМКУ</a>
+    <span class="bag-top-count">ОФОРМЛЕНИЕ</span>
+  </header>
+  <main class="checkout-main">
+    <div class="bag-page-heading">
+      <span class="eyebrow">D/M — DROP 01</span>
+      <h1>Данные заказа</h1>
+      <p>Заполните контакты и адрес пункта выдачи.</p>
+    </div>
+    <div class="checkout-layout">
+      <form class="customer-form" id="customer-form">
+        <label>ФИО<input name="fullName" autocomplete="name" required placeholder="Иванов Иван Иванович"></label>
+        <label>Почта<input name="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label>Адрес пункта выдачи<textarea name="pickupAddress" autocomplete="street-address" rows="3" required placeholder="Город, адрес и номер пункта выдачи"></textarea></label>
+        <label>Telegram для связи<input name="telegram" required placeholder="@username"></label>
+        <p class="form-note">Данные будут добавлены в письмо при отправке заказа. Форма не сохраняет их после закрытия вкладки.</p>
+        <button class="checkout-button form-submit" type="submit">ПРОВЕРИТЬ ЗАКАЗ <span>↗</span></button>
+      </form>
+      <aside class="checkout-order">
+        <span class="checkout-order-label">ВАШ ЗАКАЗ</span>
+        <div id="checkout-items" class="checkout-items"></div>
+        <div class="cart-total-row checkout-total"><span>ИТОГО</span><strong id="checkout-total">0 ₽</strong></div>
+        <div id="checkout-actions" class="checkout-actions" hidden>
+          <button class="checkout-button" id="email-order" type="button">ОТПРАВИТЬ ЗАКАЗ ПО EMAIL <span>↗</span></button>
+          <button class="pay-button" id="pay-button" type="button">ОПЛАТИТЬ</button>
+          <p class="payment-note">Онлайн-оплата пока не подключена. Кнопка не списывает деньги.</p>
+        </div>
+        <p id="checkout-hint" class="checkout-hint">Сначала заполните все поля, затем подтвердите заказ.</p>
+      </aside>
+    </div>
+    <p class="bag-support">ВОПРОСЫ? <a href="mailto:daiilandreev2927@gmail.com">daiilandreev2927@gmail.com</a></p>
+  </main>
+  <footer class="bag-footer"><a class="wordmark footer-mark" href="index.html">daiil<span>.</span>mode2027</a><span>DROP 01 · МОСКВА 2027</span></footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="checkout.js"></script>
+</body>
+</html>
