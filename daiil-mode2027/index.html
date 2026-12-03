@@ -29,12 +29,13 @@
     </div>
   </div>
   <header class="topbar">
-    <button class="menu-toggle" aria-label="Перейти к коллекции"><span></span><span></span></button>
+    <button class="menu-toggle" type="button" aria-label="Открыть меню навигации" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span></button>
     <a class="wordmark" href="#top" aria-label="daniil.mode2027 — главная">daniil<span>.</span>mode2027</a>
-    <nav class="utility" aria-label="Дополнительная навигация">
+    <nav class="utility" id="site-navigation" aria-label="Основная навигация">
       <a href="#collection">Коллекция</a>
       <a href="#about">О бренде</a>
       <a href="#support">Поддержка</a>
+      <a href="#service">Доставка</a>
       <a class="bag-button" href="bag.html" target="_blank" rel="noopener" aria-label="Открыть сумку в новой вкладке">СУМКА <span class="bag-count">0</span></a>
     </nav>
   </header>
@@ -61,6 +62,12 @@
           <button class="category" data-filter="bottoms">Низ <span>01</span></button>
           <button class="category" data-filter="accessories">Аксессуары <span>01</span></button>
         </nav>
+        <details class="size-guide">
+          <summary>Размерная сетка</summary>
+          <p>Ориентировочные мерки тела, см</p>
+          <table><thead><tr><th>Размер</th><th>Грудь</th><th>Талия</th></tr></thead><tbody><tr><th>S</th><td>88–96</td><td>72–80</td></tr><tr><th>M</th><td>96–104</td><td>80–88</td></tr><tr><th>L</th><td>104–112</td><td>88–96</td></tr><tr><th>XL</th><td>112–120</td><td>96–104</td></tr></tbody></table>
+          <p>Посадка свободная. Если сомневаетесь между размерами, выберите меньший для более точной посадки.</p>
+        </details>
         <p class="side-note">СОЗДАНО В МОСКВЕ<br>НОСИТСЯ ВЕЗДЕ</p>
       </aside>
       <div class="catalog">
@@ -68,19 +75,23 @@
         <div class="product-grid">
           <article class="product-card" data-product-id="tee" data-price="4900" data-size-required="true" data-category="tops">
             <div class="product-visual visual-tee"><img class="product-photo" src="assets/tee.jpg" alt="Модель в чёрной футболке" loading="lazy"><span class="product-tag">DROP 01</span><span class="visual-code">D/M — 001</span></div>
-            <div class="product-meta"><div><h3>Футболка «Форма»</h3><p>ХЛОПОК · OVERSIZE</p><strong>4 900 ₽</strong><label class="size-picker"><span>РАЗМЕР</span><select class="product-size" aria-label="Размер футболки"><option value="" selected disabled>Выбрать</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label></div><button class="add-to-bag" type="button" aria-label="Добавить Футболка Форма в сумку">+</button></div>
+            <div class="product-meta"><div><h3>Футболка «Форма»</h3><p>ХЛОПОК · OVERSIZE</p><strong>4 900 ₽</strong><div class="product-options"><label class="size-picker"><span>РАЗМЕР</span><select class="product-size" aria-label="Размер футболки"><option value="" selected disabled>Выбрать</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><label class="size-picker"><span>ЦВЕТ</span><select class="product-color" aria-label="Цвет футболки"><option>Чёрный</option><option>Молочный</option></select></label></div></div><button class="add-to-bag" type="button" aria-label="Добавить Футболка Форма в сумку">+</button></div>
+            <details class="product-details"><summary>Состав и уход</summary><p>Хлопок · машинная стирка при 30 °C · стирать с похожими цветами.</p></details>
           </article>
           <article class="product-card" data-product-id="hoodie" data-price="8900" data-size-required="true" data-category="tops">
             <div class="product-visual visual-hoodie"><img class="product-photo" src="https://images.pexels.com/photos/10024021/pexels-photo-10024021.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Модель в чёрном худи" loading="lazy"><span class="product-tag">DROP 01</span><span class="visual-code">D/M — 002</span></div>
-            <div class="product-meta"><div><h3>Худи «После 8»</h3><p>ФУТЕР · СВОБОДНЫЙ КРОЙ</p><strong>8 900 ₽</strong><label class="size-picker"><span>РАЗМЕР</span><select class="product-size" aria-label="Размер худи"><option value="" selected disabled>Выбрать</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label></div><button class="add-to-bag" type="button" aria-label="Добавить Худи После 8 в сумку">+</button></div>
+            <div class="product-meta"><div><h3>Худи «После 8»</h3><p>ФУТЕР · СВОБОДНЫЙ КРОЙ</p><strong>8 900 ₽</strong><div class="product-options"><label class="size-picker"><span>РАЗМЕР</span><select class="product-size" aria-label="Размер худи"><option value="" selected disabled>Выбрать</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><label class="size-picker"><span>ЦВЕТ</span><select class="product-color" aria-label="Цвет худи"><option>Чёрный</option><option>Графит</option></select></label></div></div><button class="add-to-bag" type="button" aria-label="Добавить Худи После 8 в сумку">+</button></div>
+            <details class="product-details"><summary>Состав и уход</summary><p>Хлопковый футер · деликатная стирка при 30 °C · сушить в расправленном виде.</p></details>
           </article>
           <article class="product-card" data-product-id="pants" data-price="7500" data-size-required="true" data-category="bottoms">
             <div class="product-visual visual-pants"><img class="product-photo" src="https://images.pexels.com/photos/19751093/pexels-photo-19751093.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Модель в свободных брюках карго" loading="lazy"><span class="product-tag">DROP 01</span><span class="visual-code">D/M — 003</span></div>
-            <div class="product-meta"><div><h3>Брюки «Маршрут»</h3><p>ПЛОТНЫЙ ХЛОПОК · RELAXED</p><strong>7 500 ₽</strong><label class="size-picker"><span>РАЗМЕР</span><select class="product-size" aria-label="Размер брюк"><option value="" selected disabled>Выбрать</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label></div><button class="add-to-bag" type="button" aria-label="Добавить Брюки Маршрут в сумку">+</button></div>
+            <div class="product-meta"><div><h3>Брюки «Маршрут»</h3><p>ПЛОТНЫЙ ХЛОПОК · RELAXED</p><strong>7 500 ₽</strong><div class="product-options"><label class="size-picker"><span>РАЗМЕР</span><select class="product-size" aria-label="Размер брюк"><option value="" selected disabled>Выбрать</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><label class="size-picker"><span>ЦВЕТ</span><select class="product-color" aria-label="Цвет брюк"><option>Чёрный</option><option>Оливковый</option></select></label></div></div><button class="add-to-bag" type="button" aria-label="Добавить Брюки Маршрут в сумку">+</button></div>
+            <details class="product-details"><summary>Состав и уход</summary><p>Плотный хлопок · машинная стирка при 30 °C · не отбеливать.</p></details>
           </article>
           <article class="product-card" data-product-id="tote" data-price="3900" data-category="accessories">
             <div class="product-visual visual-bag"><img class="product-photo bag-photo" src="assets/tote.jpg" alt="Чёрная тканевая сумка" loading="lazy"><span class="product-tag">DROP 01</span><span class="visual-code">D/M — 004</span></div>
-            <div class="product-meta"><div><h3>Сумка «На каждый»</h3><p>ПЛОТНЫЙ КАНВАС</p><strong>3 900 ₽</strong></div><button class="add-to-bag" type="button" aria-label="Добавить Сумка На каждый в корзину">+</button></div>
+            <div class="product-meta"><div><h3>Сумка «На каждый»</h3><p>ПЛОТНЫЙ КАНВАС · ЧЁРНЫЙ</p><strong>3 900 ₽</strong></div><button class="add-to-bag" type="button" aria-label="Добавить Сумка На каждый в корзину">+</button></div>
+            <details class="product-details"><summary>Состав и уход</summary><p>Плотный канвас · локальная чистка влажной тканью.</p></details>
           </article>
         </div>
       </div>
@@ -101,6 +112,14 @@
       <div class="story-bottom"><span>Я создаю daniil.mode2027 в Москве —<br>и приглашаю тебя стать частью этой истории.</span><span class="manifesto-sign">D/M — ABOUT · 2027</span></div>
     </section>
 
+    <section class="service-section" id="service" aria-labelledby="service-title">
+      <div class="service-heading"><span class="eyebrow">ПЕРЕД ПОКУПКОЙ</span><h2 id="service-title">Всё по делу.<br><em>Без сюрпризов.</em></h2></div>
+      <div class="service-grid">
+        <article><span>01 / ЗАКАЗ</span><h3>Сначала подтверждение</h3><p>Заявка открывает письмо в вашем почтовом приложении. Заказ поступит в поддержку только после того, как вы сами отправите письмо.</p></article>
+        <article><span>02 / ДОСТАВКА И ВОЗВРАТ</span><h3>Условия до оплаты</h3><p>Поддержка уточнит наличие, способ и стоимость доставки, сроки, а также условия обмена и возврата до того, как вы примете решение об оплате.</p></article>
+        <article><span>03 / ДАННЫЕ</span><h3>Письмо отправляете вы</h3><p>Сайт не сохраняет данные формы. Если вы отправите письмо, контакты и адрес попадут в почтовый ящик поддержки: daiilandreev2927@gmail.com.</p></article>
+      </div>
+    </section>
     <section class="support-section" id="support" aria-labelledby="support-title">
       <div class="support-copy">
         <span class="eyebrow">ЕСТЬ ВОПРОС?</span>

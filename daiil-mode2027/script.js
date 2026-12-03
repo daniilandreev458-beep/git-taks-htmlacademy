@@ -65,8 +65,24 @@ filterButtons.forEach((button) => {
   });
 });
 
+const siteNavigation = document.querySelector('#site-navigation');
 menuButton.addEventListener('click', () => {
-  document.querySelector('#collection').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+  menuButton.setAttribute('aria-expanded', String(!isOpen));
+  menuButton.setAttribute('aria-label', isOpen ? 'Открыть меню навигации' : 'Закрыть меню навигации');
+  siteNavigation.classList.toggle('mobile-open', !isOpen);
+});
+siteNavigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', 'Открыть меню навигации');
+  siteNavigation.classList.remove('mobile-open');
+}));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Открыть меню навигации');
+    siteNavigation.classList.remove('mobile-open');
+  }
 });
 
 document.querySelectorAll('.add-to-bag').forEach((button) => {
@@ -74,6 +90,8 @@ document.querySelectorAll('.add-to-bag').forEach((button) => {
     const card = button.closest('.product-card');
     const sizeSelect = card.querySelector('.product-size');
     const size = sizeSelect ? sizeSelect.value : '';
+    const colorSelect = card.querySelector('.product-color');
+    const color = colorSelect ? colorSelect.value : '';
     if (card.dataset.sizeRequired === 'true' && !size) {
       sizeSelect.focus();
       showToast('Сначала выберите размер');
@@ -83,6 +101,7 @@ document.querySelectorAll('.add-to-bag').forEach((button) => {
     const item = {
       id: card.dataset.productId,
       size,
+      color,
       name: card.querySelector('h3').textContent.trim(),
       description: card.querySelector('.product-meta p').textContent.trim(),
       price: Number(card.dataset.price),
@@ -90,7 +109,7 @@ document.querySelectorAll('.add-to-bag').forEach((button) => {
       image: card.querySelector('.product-photo').getAttribute('src'),
     };
     const cart = readCart();
-    const existing = cart.find((entry) => entry.id === item.id && (entry.size || '') === size);
+    const existing = cart.find((entry) => entry.id === item.id && (entry.size || '') === size && (entry.color || '') === color);
     if (existing) existing.quantity = Number(existing.quantity) + 1;
     else cart.push(item);
 

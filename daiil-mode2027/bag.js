@@ -58,19 +58,19 @@ function makeButton(text, label, action, className) {
   return button;
 }
 
-function changeQuantity(id, size, delta) {
-  const item = cartItems.find((entry) => entry.id === id && (entry.size || '') === size);
+function changeQuantity(id, size, color, delta) {
+  const item = cartItems.find((entry) => entry.id === id && (entry.size || '') === size && (entry.color || '') === color);
   if (!item) return;
   item.quantity += delta;
-  if (item.quantity <= 0) removeItem(id, size);
+  if (item.quantity <= 0) removeItem(id, size, color);
   else {
     saveCart();
     renderCart();
   }
 }
 
-function removeItem(id, size) {
-  cartItems = cartItems.filter((entry) => !(entry.id === id && (entry.size || '') === size));
+function removeItem(id, size, color) {
+  cartItems = cartItems.filter((entry) => !(entry.id === id && (entry.size || '') === size && (entry.color || '') === color));
   saveCart();
   renderCart();
 }
@@ -116,7 +116,7 @@ function renderCart() {
     const name = document.createElement('h3');
     name.textContent = item.name;
     const description = document.createElement('p');
-    description.textContent = item.description + (item.size ? ' · РАЗМЕР ' + item.size : ' · ONE SIZE');
+    description.textContent = item.description + (item.size ? ' · РАЗМЕР ' + item.size : ' · ONE SIZE') + (item.color ? ' · ' + item.color.toUpperCase() : '');
     const price = document.createElement('strong');
     price.textContent = formatPrice(item.price);
     details.append(name, description, price);
@@ -126,14 +126,14 @@ function renderCart() {
     const quantity = document.createElement('div');
     quantity.className = 'quantity-control';
     quantity.append(
-      makeButton('−', 'Уменьшить количество', () => changeQuantity(item.id, item.size || '', -1), 'quantity-button'),
+      makeButton('−', 'Уменьшить количество', () => changeQuantity(item.id, item.size || '', item.color || '', -1), 'quantity-button'),
       Object.assign(document.createElement('span'), { textContent: String(item.quantity) }),
-      makeButton('+', 'Увеличить количество', () => changeQuantity(item.id, item.size || '', 1), 'quantity-button'),
+      makeButton('+', 'Увеличить количество', () => changeQuantity(item.id, item.size || '', item.color || '', 1), 'quantity-button'),
     );
     const lineTotal = document.createElement('strong');
     lineTotal.className = 'cart-line-total';
     lineTotal.textContent = formatPrice(item.price * item.quantity);
-    const remove = makeButton('УДАЛИТЬ', 'Удалить ' + item.name + ' из сумки', () => removeItem(item.id, item.size || ''), 'remove-item');
+    const remove = makeButton('УДАЛИТЬ', 'Удалить ' + item.name + ' из сумки', () => removeItem(item.id, item.size || '', item.color || ''), 'remove-item');
     controls.append(quantity, lineTotal, remove);
     row.append(details, controls);
     itemsContainer.append(row);

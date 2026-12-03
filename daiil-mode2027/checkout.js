@@ -23,8 +23,9 @@ if (cart.length === 0) {
 } else {
   cart.forEach((item) => {
     const row = document.createElement('p');
-    const size = item.size ? ' · ' + item.size : '';
-    row.textContent = item.name + size + ' × ' + item.quantity + ' — ' + formatPrice(Number(item.price) * Number(item.quantity));
+    const variants = [item.size, item.color].filter(Boolean).join(' · ');
+    const optionText = variants ? ' · ' + variants : '';
+    row.textContent = item.name + optionText + ' × ' + item.quantity + ' — ' + formatPrice(Number(item.price) * Number(item.quantity));
     itemsNode.append(row);
   });
 }
@@ -33,16 +34,15 @@ totalNode.textContent = formatPrice(total);
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   if (!form.reportValidity() || cart.length === 0) return;
-  const customer = Object.fromEntries(new FormData(form).entries());
   actions.hidden = false;
-  hint.textContent = 'Данные заполнены. Выберите отправку заказа по email или ознакомьтесь с информацией об оплате.';
+  hint.textContent = 'Проверьте состав заказа и отправьте письмо. Заказ поступит в поддержку только после отправки письма.';
   actions.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
 
-document.querySelector('#email-order').addEventListener('click', () => {
+function makeOrderEmail() {
   if (!form.reportValidity()) return;
   const customer = Object.fromEntries(new FormData(form).entries());
-  const orderLines = cart.map((item) => item.name + (item.size ? ' (размер ' + item.size + ')' : '') + ' × ' + item.quantity + ' — ' + formatPrice(Number(item.price) * Number(item.quantity)));
+  const orderLines = cart.map((item) => item.name + [item.size && 'размер ' + item.size, item.color && 'цвет ' + item.color].filter(Boolean).map((value) => ' (' + value + ')').join('') + ' × ' + item.quantity + ' — ' + formatPrice(Number(item.price) * Number(item.quantity)));
   const body = [
     'Здравствуйте! Хочу оформить заказ daniil.mode2027:', '', ...orderLines, '',
     'Итого: ' + formatPrice(total), '',
@@ -51,11 +51,33 @@ document.querySelector('#email-order').addEventListener('click', () => {
     'Пункт выдачи: ' + customer.pickupAddress,
     'Telegram: ' + customer.telegram,
   ].join('\n');
+  return body;
+}
+
+document.querySelector('#email-order').addEventListener('click', () => {
+  const body = makeOrderEmail();
+  if (!body) return;
   window.location.href = 'mailto:' + supportEmail + '?subject=' + encodeURIComponent('Заказ — daniil.mode2027') + '&body=' + encodeURIComponent(body);
 });
 
-document.querySelector('#pay-button').addEventListener('click', () => {
-  toast.textContent = 'Онлайн-оплата пока не подключена. Деньги не списаны.';
+document.querySelector('#copy-order').addEventListener('click', async () => {
+  const body = makeOrderEmail();
+  if (!body) return;
+  try {
+    await navigator.clipboard.writeText(body);
+    toast.textContent = 'Данные заказа скопированы. Отправьте их на ' + supportEmail;
+  } catch {
+    const temporary = document.createElement('textarea');
+    temporary.value = body;
+    temporary.setAttribute('readonly', '');
+    temporary.style.position = 'fixed';
+    temporary.style.opacity = '0';
+    document.body.append(temporary);
+    temporary.select();
+    const copied = document.execCommand('copy');
+    temporary.remove();
+    toast.textContent = copied ? 'Данные заказа скопированы. Отправьте их на ' + supportEmail : 'Не удалось скопировать. Отправьте письмо через кнопку выше.';
+  }
   toast.classList.add('visible');
   window.setTimeout(() => toast.classList.remove('visible'), 3200);
 });
