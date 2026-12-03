@@ -83,7 +83,6 @@ document.querySelector('#copy-order').addEventListener('click', async () => {
 });
 
 document.querySelector('#pay-button').addEventListener('click', () => {
-  toast.textContent = 'Онлайн-оплата не подключена. Деньги не списаны; дождитесь подтверждения поддержки.';
-  toast.classList.add('visible');
-  window.setTimeout(() => toast.classList.remove('visible'), 3200);
+  if (cart.length === 0) return;
+  window.location.href = 'payment.html';
 });

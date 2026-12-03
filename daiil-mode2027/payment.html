@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Страница оплаты через СБП — daniil.mode2027.">
+  <title>Оплата через СБП — daniil.mode2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bag-page-body payment-page">
+  <header class="bag-topbar">
+    <a class="wordmark" href="index.html">daniil<span>.</span>mode2027</a>
+    <a class="back-to-shop" href="checkout.html">← НАЗАД К ЗАКАЗУ</a>
+    <span class="bag-top-count">СБП</span>
+  </header>
+  <main class="checkout-main payment-main">
+    <div class="bag-page-heading payment-heading">
+      <span class="eyebrow">D/M — DROP 01</span>
+      <h1>Оплата через СБП</h1>
+      <p>Быстрый перевод через приложение вашего банка.</p>
+    </div>
+    <div class="payment-status" role="status"><span aria-hidden="true">!</span><div><strong>Демонстрационная страница</strong><p>Приём платежей пока не подключён. Деньги не спишутся, переводить их не нужно.</p></div></div>
+    <div class="sbp-layout">
+      <section class="sbp-card" aria-labelledby="sbp-title">
+        <div class="sbp-card-top"><span class="sbp-mark">СБП</span><span class="sbp-state">ПЛАТЁЖ НЕ АКТИВЕН</span></div>
+        <h2 id="sbp-title">Оплата по QR-коду</h2>
+        <p>Когда подключим платёжный сервис, здесь появится действующий QR-код или кнопка перехода в банковское приложение.</p>
+        <div class="sbp-qr-placeholder" role="img" aria-label="QR-код оплаты пока не подключён"><span class="sbp-qr-frame">СБП</span><p>QR-код<br>пока не подключён</p></div>
+        <button class="sbp-disabled-button" type="button" disabled>ПЛАТЁЖИ ПОКА НЕ ПРИНИМАЮТСЯ</button>
+        <p class="sbp-note">Не сканируйте сторонние QR-коды и не переводите деньги вручную.</p>
+      </section>
+      <aside class="checkout-order sbp-order">
+        <span class="checkout-order-label">ВАШ ЗАКАЗ</span>
+        <div id="payment-items" class="checkout-items"></div>
+        <div class="cart-total-row checkout-total"><span>К ОПЛАТЕ</span><strong id="payment-total">0 ₽</strong></div>
+        <a class="checkout-button sbp-return" href="checkout.html">ВЕРНУТЬСЯ К ЗАКАЗУ <span>↗</span></a>
+      </aside>
+    </div>
+    <section class="sbp-steps" aria-labelledby="sbp-steps-title">
+      <span class="eyebrow">ПОСЛЕ ПОДКЛЮЧЕНИЯ ОПЛАТЫ</span>
+      <h2 id="sbp-steps-title">Как будет проходить оплата</h2>
+      <ol><li><span>01</span>Проверь сумму и состав заказа.</li><li><span>02</span>Открой платёжную ссылку или отсканируй QR-код в приложении своего банка.</li><li><span>03</span>Подтверди перевод в банковском приложении.</li></ol>
+    </section>
+    <p class="bag-support">ВОПРОСЫ? <a href="mailto:daiilandreev2927@gmail.com">daiilandreev2927@gmail.com</a></p>
+  </main>
+  <footer class="bag-footer"><a class="wordmark footer-mark" href="index.html">daniil<span>.</span>mode2027</a><span>DROP 01 · МОСКВА 2027</span><a class="policy-link" href="privacy.html">ИНФОРМАЦИЯ О ДАННЫХ</a></footer>
+  <script src="payment.js"></script>
+</body>
+</html>
