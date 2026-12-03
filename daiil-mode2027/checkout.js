@@ -44,14 +44,14 @@ document.querySelector('#email-order').addEventListener('click', () => {
   const customer = Object.fromEntries(new FormData(form).entries());
   const orderLines = cart.map((item) => item.name + (item.size ? ' (размер ' + item.size + ')' : '') + ' × ' + item.quantity + ' — ' + formatPrice(Number(item.price) * Number(item.quantity)));
   const body = [
-    'Здравствуйте! Хочу оформить заказ daiil.mode2027:', '', ...orderLines, '',
+    'Здравствуйте! Хочу оформить заказ daniil.mode2027:', '', ...orderLines, '',
     'Итого: ' + formatPrice(total), '',
     'ФИО: ' + customer.fullName,
     'Почта: ' + customer.email,
     'Пункт выдачи: ' + customer.pickupAddress,
     'Telegram: ' + customer.telegram,
   ].join('\n');
-  window.location.href = 'mailto:' + supportEmail + '?subject=' + encodeURIComponent('Заказ — daiil.mode2027') + '&body=' + encodeURIComponent(body);
+  window.location.href = 'mailto:' + supportEmail + '?subject=' + encodeURIComponent('Заказ — daniil.mode2027') + '&body=' + encodeURIComponent(body);
 });
 
 document.querySelector('#pay-button').addEventListener('click', () => {
