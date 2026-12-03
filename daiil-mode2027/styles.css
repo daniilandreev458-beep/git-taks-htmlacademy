@@ -410,6 +410,14 @@ footer { border-top: 1px solid var(--line); }
 .checkout-hint a { color: var(--accent); }
 .copy-order-button { width: 100%; min-height: 44px; padding: 13px 18px; border: 1px solid #494840; background: transparent; color: var(--ink); font: inherit; font-size: 8px; letter-spacing: .12em; cursor: pointer; transition: background .2s, color .2s; }
 .copy-order-button:hover { background: #e7e4dc; color: #141412; }
+.policy-link { color: #aaa9a2; font-size: 8px; letter-spacing: .1em; text-decoration: none; }
+.policy-link:hover { color: var(--ink); }
+.information-page { max-width: 860px; }
+.information-block { padding: 22px 0; border-top: 1px solid var(--line); }
+.information-block h2 { margin: 0 0 12px; color: var(--ink); font-family: var(--serif); font-size: 27px; font-weight: 400; }
+.information-block p { max-width: 720px; margin: 0 0 12px; color: #aaa9a2; font-size: 11px; line-height: 1.85; }
+.information-block p:last-child { margin-bottom: 0; }
+.information-block a { color: var(--accent); text-underline-offset: 3px; }
 .checkout-page .toast { position: fixed; right: 24px; bottom: 24px; z-index: 20; max-width: calc(100vw - 48px); padding: 14px 18px; background: #f3f2ef; color: #151513; font-size: 11px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
 .checkout-page .toast.visible { opacity: 1; transform: translateY(0); }
 
