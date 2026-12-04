@@ -1,10 +1,7 @@
-# Photo sources
+# Фото каталога
 
-These are temporary editorial references for the local storefront prototype. Replace them with original product photography before treating the catalog as a real product listing.
+Файл `drop01-campaign.png` и изображения `product-*-logo.jpg` созданы с помощью ImageGen как визуальные концепты daniil.mode2027 Drop 01. На товарных изображениях вышит небольшой логотип `daniilmode2027`.
 
-- `tee.jpg` — Pexels photo 9985771, found through [Pexels black T-shirt search](https://www.pexels.com/search/black%20t-shirt/).
-- Hoodie image — Felipe Pelaquim, [Pexels photo 10024021](https://www.pexels.com/photo/man-in-black-clothes-looking-down-10024021/).
-- Cargo pants image — Fabian Rubilar, [Pexels photo 19751093](https://www.pexels.com/photo/model-in-black-cargo-pants-and-a-graphite-shirt-with-white-buttons-19751093/).
-- `tote.jpg` — [Unsplash tote bag collection](https://unsplash.com/s/photos/tote-bag).
+Изображения новых позиций и карточек показывают предполагаемый дизайн вещи. Перед запуском продаж их нужно заменить фотографиями готовых изделий и сверить состав, цвета, посадку, размеры и цены.
 
-Pexels states that its photos are free for commercial and non-commercial use under its [license](https://www.pexels.com/license/). Unsplash's [license](https://unsplash.com/license) also allows free commercial and non-commercial use. Attribution is appreciated by both communities.
+Неиспользуемые исходные изображения и временные референсы оставлены в папке.
