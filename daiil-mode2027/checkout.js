@@ -4,7 +4,7 @@ const submit = form.querySelector('button[type="submit"]');
 const itemsNode = document.querySelector('#checkout-items');
 const totalNode = document.querySelector('#checkout-total');
 const hint = document.querySelector('#checkout-hint');
-const supportEmail = 'daniilmode2027@gmail.com';
+const supportEmail = 'gorinich589@gmail.com';
 const formatPrice = (value) => Number(value).toLocaleString('ru-RU') + ' ₽';
 
 let savedCart;

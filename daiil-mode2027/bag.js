@@ -1,5 +1,5 @@
 const storageKey = 'daiil.mode2027.cart';
-const supportEmail = 'daniilmode2027@gmail.com';
+const supportEmail = 'gorinich589@gmail.com';
 const bagCount = document.querySelector('#bag-count');
 const countLabel = document.querySelector('#bag-count-label');
 const itemsContainer = document.querySelector('#bag-items');
@@ -12,7 +12,7 @@ function readCart() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
     return Array.isArray(saved)
-      ? saved
+      ? window.DM_NORMALIZE_CART(saved)
           .filter((item) => item && item.id && item.name && Number(item.price) > 0 && Number(item.quantity) > 0)
           .map((item) => ({ ...item, price: Number(item.price), quantity: Number(item.quantity), size: item.size || '' }))
       : [];
