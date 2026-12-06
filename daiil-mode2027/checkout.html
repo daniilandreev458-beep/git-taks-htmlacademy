@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
   <meta name="description" content="Оформление заказа daniil.mode2027.">
-  <meta name="order-api" content="">
   <title>Оформление заказа — daniil.mode2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,15 +29,19 @@
         <label>Почта<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
         <label>Адрес пункта выдачи<textarea name="pickupAddress" autocomplete="street-address" rows="3" required maxlength="500" placeholder="Город, адрес и номер пункта выдачи"></textarea></label>
         <label>Telegram для связи<input name="telegram" required maxlength="64" placeholder="@username"></label>
-        <p class="form-note">Откроется черновик заказа. Проверьте его и нажмите «Отправить» в почтовом приложении.</p>
-        <button class="checkout-button form-submit" type="submit" disabled>Отправить на почту <span aria-hidden="true">↗</span></button>
+        <p class="form-note">Проверьте данные заказа, затем отправьте письмо из своего почтового приложения.</p>
+        <button class="checkout-button form-submit" type="submit" disabled>Заказать <span aria-hidden="true">↗</span></button>
       </form>
       <aside class="checkout-order">
         <span class="checkout-order-label">ВАШ ЗАКАЗ</span>
         <div id="checkout-items" class="checkout-items"></div>
         <div class="cart-total-row checkout-total"><span>ИТОГО</span><strong id="checkout-total">0 ₽</strong></div>
         <p class="payment-note">Статус оплаты: <strong id="payment-status">Не оплачено</strong></p>
-        <p id="checkout-hint" class="checkout-hint" role="status">Проверяем доступность отправки…</p>
+        <div id="checkout-actions" class="checkout-actions" hidden>
+          <a id="email-order" class="checkout-button">Отправить заказ по email <span aria-hidden="true">↗</span></a>
+          <button type="button" class="copy-order-button" id="copy-order">Скопировать данные заказа</button>
+        </div>
+        <p id="checkout-hint" class="checkout-hint" role="status">Заполните контакты и проверьте заказ.</p>
       </aside>
     </div>
     <p class="bag-support">ВОПРОСЫ? <a href="mailto:daniilmode2027@gmail.com"><svg class="email-icon" aria-hidden="true" viewBox="0 0 18 18"><path d="M2.5 4.5h13v9h-13zM3 5l6 5 6-5"/></svg>daniilmode2027@gmail.com</a></p>

@@ -4,7 +4,6 @@ const submit = form.querySelector('button[type="submit"]');
 const itemsNode = document.querySelector('#checkout-items');
 const totalNode = document.querySelector('#checkout-total');
 const hint = document.querySelector('#checkout-hint');
-const orderApi = document.querySelector('meta[name="order-api"]').content.trim();
 const supportEmail = 'daniilmode2027@gmail.com';
 const formatPrice = (value) => Number(value).toLocaleString('ru-RU') + ' ₽';
 
@@ -43,74 +42,50 @@ if (cart.length === 0) {
   submit.disabled = false;
 }
 
-if (orderApi) {
-  document.querySelector('.form-note').textContent = 'После отправки заявки подтверждение придёт на указанную почту.';
-}
+const actions = document.querySelector('#checkout-actions');
+const emailOrder = document.querySelector('#email-order');
+const copyOrder = document.querySelector('#copy-order');
+let draft = '';
 
-function openOrderDraft(customer) {
+function makeOrderDraft(customer) {
   const details = cart.map((item) => {
     const name = [item.name, item.size].filter(Boolean).join(' · ');
     return name + ' × ' + item.quantity + ' — ' + formatPrice(item.price * item.quantity);
   });
-  const body = [
+  return [
     'Здравствуйте! Хочу оформить заказ daniil.mode2027.', '', ...details, '',
-    'Итого: ' + totalNode.textContent, 'Оплата: не оплачено', '',
+    'Итого: ' + totalNode.textContent, '',
     'ФИО: ' + customer.fullName, 'Почта: ' + customer.email,
     'Пункт выдачи: ' + customer.pickupAddress, 'Telegram: ' + customer.telegram,
   ].join('\n');
-  const subject = encodeURIComponent('Заказ — daniil.mode2027');
-  hint.textContent = 'Проверьте черновик и отправьте письмо в почтовом приложении.';
-  window.location.href = 'mailto:' + supportEmail + '?subject=' + subject + '&body=' + encodeURIComponent(body);
 }
 
-let lastPayload;
-let requestId;
-
-form.addEventListener('submit', async (event) => {
+form.addEventListener('submit', (event) => {
   event.preventDefault();
   if (submit.disabled || !cart.length || !form.reportValidity()) return;
 
-  const customer = Object.fromEntries(new FormData(form));
-  if (!orderApi) {
-    openOrderDraft(customer);
-    return;
-  }
-  const items = cart.map(({ id, size, quantity }) => ({ id, size, quantity }));
-  const payload = JSON.stringify({ customer, items });
-  if (payload !== lastPayload) {
-    requestId = crypto.randomUUID();
-    lastPayload = payload;
-  }
+  draft = makeOrderDraft(Object.fromEntries(new FormData(form)));
+  const subject = encodeURIComponent('Заказ — daniil.mode2027');
+  emailOrder.href = 'mailto:' + supportEmail + '?subject=' + subject + '&body=' + encodeURIComponent(draft);
+  actions.hidden = false;
+  hint.textContent = 'Кнопка «Отправить заказ по email» откроет черновик. Отправьте его из почтового приложения.';
+  actions.scrollIntoView({ block: 'nearest' });
+});
 
-  submit.disabled = true;
-  form.setAttribute('aria-busy', 'true');
-  hint.textContent = 'Отправляем заявку…';
+form.addEventListener('input', () => {
+  if (actions.hidden) return;
+  actions.hidden = true;
+  emailOrder.removeAttribute('href');
+  draft = '';
+  hint.textContent = 'Проверьте изменённые данные и снова нажмите «Заказать».';
+});
 
+copyOrder.addEventListener('click', async () => {
+  if (!draft) return;
   try {
-    const response = await fetch(orderApi, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ requestId, customer, items }),
-      signal: AbortSignal.timeout(60000),
-    });
-    const result = await response.json();
-    if (!response.ok || !result.orderId || result.paymentStatus !== 'unpaid') {
-      hint.textContent = result.message || 'Не удалось отправить заявку. Попробуйте ещё раз.';
-      submit.disabled = false;
-      return;
-    }
-
-    hint.textContent = 'Заявка ' + result.orderId + ' принята. Подтверждение отправлено на указанную почту.';
-    form.reset();
-    try {
-      if (localStorage.getItem(cartKey) === savedCart) localStorage.removeItem(cartKey);
-    } catch {
-      // The order was accepted even if the browser blocks storage updates.
-    }
+    await navigator.clipboard.writeText(draft);
+    hint.textContent = 'Данные заказа скопированы. Отправьте их на ' + supportEmail + '.';
   } catch {
-    hint.textContent = 'Не удалось подтвердить отправку. Повторите попытку с теми же данными.';
-    submit.disabled = false;
-  } finally {
-    form.removeAttribute('aria-busy');
+    hint.textContent = 'Не удалось скопировать данные. Используйте кнопку «Отправить заказ по email».';
   }
 });
