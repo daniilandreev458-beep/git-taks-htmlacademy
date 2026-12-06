@@ -1,88 +1,116 @@
 const cartKey = 'daiil.mode2027.cart';
-const supportEmail = 'daniilmode2027@gmail.com';
 const form = document.querySelector('#customer-form');
+const submit = form.querySelector('button[type="submit"]');
 const itemsNode = document.querySelector('#checkout-items');
 const totalNode = document.querySelector('#checkout-total');
-const actions = document.querySelector('#checkout-actions');
 const hint = document.querySelector('#checkout-hint');
-const toast = document.querySelector('.toast');
-let cart = [];
-
-try {
-  const parsed = JSON.parse(localStorage.getItem(cartKey) || '[]');
-  cart = Array.isArray(parsed) ? parsed.filter((item) => item && item.name && Number(item.quantity) > 0) : [];
-} catch { cart = []; }
-
+const orderApi = document.querySelector('meta[name="order-api"]').content.trim();
+const supportEmail = 'daniilmode2027@gmail.com';
 const formatPrice = (value) => Number(value).toLocaleString('ru-RU') + ' ₽';
-const total = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.quantity), 0);
+
+let savedCart;
+try {
+  savedCart = localStorage.getItem(cartKey);
+} catch {
+  savedCart = null;
+}
+
+let cart = [];
+try {
+  const parsed = JSON.parse(savedCart || '[]');
+  if (Array.isArray(parsed)) {
+    cart = globalThis.DM_NORMALIZE_CART(parsed.filter(Boolean)).filter((item) =>
+      Object.hasOwn(globalThis.DM_CATALOG_UPDATES, item.id) &&
+      Number.isInteger(item.quantity) && item.quantity > 0
+    );
+  }
+} catch {
+  cart = [];
+}
+
+for (const item of cart) {
+  const row = document.createElement('p');
+  const label = [item.name, item.size].filter(Boolean).join(' · ');
+  row.textContent = label + ' × ' + item.quantity + ' — ' + formatPrice(item.price * item.quantity);
+  itemsNode.append(row);
+}
+totalNode.textContent = formatPrice(cart.reduce((sum, item) => sum + item.price * item.quantity, 0));
 
 if (cart.length === 0) {
-  itemsNode.textContent = 'Сумка пуста. Вернитесь в каталог и добавьте товары.';
-  form.querySelector('button[type="submit"]').disabled = true;
-  hint.innerHTML = 'Нет товаров в заказе. <a href="index.html#collection">Перейти в каталог</a>.';
+  hint.textContent = 'Сумка пуста. Добавьте вещи из каталога.';
 } else {
-  cart.forEach((item) => {
-    const row = document.createElement('p');
-    const variants = [item.size, item.color].filter(Boolean).join(' · ');
-    const optionText = variants ? ' · ' + variants : '';
-    row.textContent = item.name + optionText + ' × ' + item.quantity + ' — ' + formatPrice(Number(item.price) * Number(item.quantity));
-    itemsNode.append(row);
+  hint.textContent = 'Проверьте состав заказа и контакты перед отправкой.';
+  submit.disabled = false;
+}
+
+if (orderApi) {
+  document.querySelector('.form-note').textContent = 'После отправки заявки подтверждение придёт на указанную почту.';
+}
+
+function openOrderDraft(customer) {
+  const details = cart.map((item) => {
+    const name = [item.name, item.size].filter(Boolean).join(' · ');
+    return name + ' × ' + item.quantity + ' — ' + formatPrice(item.price * item.quantity);
   });
-}
-totalNode.textContent = formatPrice(total);
-
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  if (!form.reportValidity() || cart.length === 0) return;
-  actions.hidden = false;
-  hint.textContent = 'Проверьте состав заказа и отправьте письмо. Заказ поступит в поддержку только после отправки письма.';
-  actions.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-});
-
-function makeOrderEmail() {
-  if (!form.reportValidity()) return;
-  const customer = Object.fromEntries(new FormData(form).entries());
-  const orderLines = cart.map((item) => item.name + [item.size && 'размер ' + item.size, item.color && 'цвет ' + item.color].filter(Boolean).map((value) => ' (' + value + ')').join('') + ' × ' + item.quantity + ' — ' + formatPrice(Number(item.price) * Number(item.quantity)));
   const body = [
-    'Здравствуйте! Хочу оформить заказ daniil.mode2027:', '', ...orderLines, '',
-    'Итого: ' + formatPrice(total), '',
-    'ФИО: ' + customer.fullName,
-    'Почта: ' + customer.email,
-    'Пункт выдачи: ' + customer.pickupAddress,
-    'Telegram: ' + customer.telegram,
+    'Здравствуйте! Хочу оформить заказ daniil.mode2027.', '', ...details, '',
+    'Итого: ' + totalNode.textContent, 'Оплата: не оплачено', '',
+    'ФИО: ' + customer.fullName, 'Почта: ' + customer.email,
+    'Пункт выдачи: ' + customer.pickupAddress, 'Telegram: ' + customer.telegram,
   ].join('\n');
-  return body;
+  const subject = encodeURIComponent('Заказ — daniil.mode2027');
+  hint.textContent = 'Проверьте черновик и отправьте письмо в почтовом приложении.';
+  window.location.href = 'mailto:' + supportEmail + '?subject=' + subject + '&body=' + encodeURIComponent(body);
 }
 
-document.querySelector('#email-order').addEventListener('click', () => {
-  const body = makeOrderEmail();
-  if (!body) return;
-  window.location.href = 'mailto:' + supportEmail + '?subject=' + encodeURIComponent('Заказ — daniil.mode2027') + '&body=' + encodeURIComponent(body);
-});
+let lastPayload;
+let requestId;
 
-document.querySelector('#copy-order').addEventListener('click', async () => {
-  const body = makeOrderEmail();
-  if (!body) return;
-  try {
-    await navigator.clipboard.writeText(body);
-    toast.textContent = 'Данные заказа скопированы. Отправьте их на ' + supportEmail;
-  } catch {
-    const temporary = document.createElement('textarea');
-    temporary.value = body;
-    temporary.setAttribute('readonly', '');
-    temporary.style.position = 'fixed';
-    temporary.style.opacity = '0';
-    document.body.append(temporary);
-    temporary.select();
-    const copied = document.execCommand('copy');
-    temporary.remove();
-    toast.textContent = copied ? 'Данные заказа скопированы. Отправьте их на ' + supportEmail : 'Не удалось скопировать. Отправьте письмо через кнопку выше.';
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (submit.disabled || !cart.length || !form.reportValidity()) return;
+
+  const customer = Object.fromEntries(new FormData(form));
+  if (!orderApi) {
+    openOrderDraft(customer);
+    return;
   }
-  toast.classList.add('visible');
-  window.setTimeout(() => toast.classList.remove('visible'), 3200);
-});
+  const items = cart.map(({ id, size, quantity }) => ({ id, size, quantity }));
+  const payload = JSON.stringify({ customer, items });
+  if (payload !== lastPayload) {
+    requestId = crypto.randomUUID();
+    lastPayload = payload;
+  }
 
-document.querySelector('#pay-button').addEventListener('click', () => {
-  if (cart.length === 0) return;
-  window.location.href = 'payment.html';
+  submit.disabled = true;
+  form.setAttribute('aria-busy', 'true');
+  hint.textContent = 'Отправляем заявку…';
+
+  try {
+    const response = await fetch(orderApi, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ requestId, customer, items }),
+      signal: AbortSignal.timeout(60000),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.orderId || result.paymentStatus !== 'unpaid') {
+      hint.textContent = result.message || 'Не удалось отправить заявку. Попробуйте ещё раз.';
+      submit.disabled = false;
+      return;
+    }
+
+    hint.textContent = 'Заявка ' + result.orderId + ' принята. Подтверждение отправлено на указанную почту.';
+    form.reset();
+    try {
+      if (localStorage.getItem(cartKey) === savedCart) localStorage.removeItem(cartKey);
+    } catch {
+      // The order was accepted even if the browser blocks storage updates.
+    }
+  } catch {
+    hint.textContent = 'Не удалось подтвердить отправку. Повторите попытку с теми же данными.';
+    submit.disabled = false;
+  } finally {
+    form.removeAttribute('aria-busy');
+  }
 });
