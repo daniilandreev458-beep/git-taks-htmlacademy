@@ -73,14 +73,16 @@ filterButtons.forEach((button) => {
 function setMenuOpen(open) {
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.setAttribute('aria-label', open ? 'Закрыть меню навигации' : 'Открыть меню навигации');
-  siteNavigation.classList.toggle('mobile-open', open);
+  siteNavigation.classList.toggle('is-open', open);
 }
 
 menuButton.addEventListener('click', () => setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true'));
 siteNavigation.addEventListener('click', (event) => {
   if (event.target.closest('a')) setMenuOpen(false);
 });
-document.querySelector('.brand-button').addEventListener('click', () => setMenuOpen(false));
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.header-menu')) setMenuOpen(false);
+});
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
     setMenuOpen(false);

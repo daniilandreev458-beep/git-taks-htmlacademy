@@ -31,8 +31,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   top: 0;
   z-index: 20;
   display: grid;
-  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
-  gap: 16px;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 12px;
   align-items: center;
   min-height: 72px;
   padding: 10px max(5.3%, env(safe-area-inset-right)) 10px max(5.3%, env(safe-area-inset-left));
@@ -51,29 +51,46 @@ button, a { -webkit-tap-highlight-color: transparent; }
   text-decoration: none;
   transition: background-color .22s ease, color .22s ease, border-color .22s ease;
 }
-.brand-button { justify-self: start; padding: 0 13px; background: #e8dcc5; color: #171410; font-size: 18px; }
-.brand-button span { color: #6a4828; }
+.brand-button { justify-self: start; gap: 8px; padding: 0 12px 0 6px; background: #e8dcc5; color: #171410; font-size: 18px; }
+.brand-button .brand-name { color: inherit; }
+.brand-button .brand-name span { color: #6a4828; }
 .brand-button:hover { background: #f9f2e5; }
-.utility { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 14px; font-weight: 500; }
-.utility a { padding: 0 12px; color: #e0dbd1; }
+.brand-emblem { display: block; width: 44px; height: 44px; object-fit: contain; }
+.header-menu { position: relative; }
+.utility {
+  position: absolute;
+  inset: calc(100% + 10px) auto auto 0;
+  display: grid;
+  width: 250px;
+  gap: 3px;
+  padding: 8px;
+  background: #10100f;
+  border: 1px solid #50473a;
+  border-radius: 10px;
+  box-shadow: 0 14px 26px #0009;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s;
+}
+.utility.is-open { visibility: visible; opacity: 1; transform: none; }
+.utility a { justify-content: flex-start; min-height: 48px; padding: 0 12px; color: #e0dbd1; font-weight: 500; }
 .utility a:hover { border-color: #3c352b; background: #211d17; color: #fff3da; }
 .bag-button { justify-self: end; gap: 7px; padding: 0 11px; border-color: #50473a; color: var(--ink); font-size: 14px; }
 .bag-button:hover { border-color: var(--accent); background: #211d17; }
 .bag-icon { flex: 0 0 18px; width: 18px; height: 18px; color: var(--accent); }
 .bag-count { display: inline-grid; place-items: center; min-width: 22px; min-height: 22px; padding: 0 4px; border-radius: 12px; background: #d3c3a6; color: #1b1610; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.menu-toggle { display: none; }
+.menu-toggle { display: grid; place-content: center; gap: 4px; width: 44px; height: 44px; padding: 0; border: 1px solid #50473a; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+.menu-toggle:hover, .menu-toggle[aria-expanded="true"] { border-color: var(--accent); background: #211d17; }
+.menu-toggle span { display: block; width: 18px; height: 2px; border-radius: 1px; background: currentColor; }
 
-@media (max-width: 880px) {
-  .topbar { min-height: 64px; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px; padding: 9px max(14px, env(safe-area-inset-right)) 9px max(14px, env(safe-area-inset-left)); }
-  .menu-toggle { display: grid; place-content: center; gap: 5px; width: 44px; height: 44px; padding: 0; border: 1px solid #50473a; border-radius: 8px; background: transparent; color: var(--ink); }
-  .menu-toggle span { display: block; width: 17px; height: 2px; background: currentColor; transition: transform .22s; }
-  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
-  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
-  .brand-button { justify-self: center; padding-inline: 9px; font-size: clamp(14px, 4vw, 18px); }
+@media (max-width: 600px) {
+  .topbar { min-height: 64px; gap: 6px; padding: 9px max(10px, env(safe-area-inset-right)) 9px max(10px, env(safe-area-inset-left)); }
+  .brand-button { gap: 4px; padding-inline: 4px 8px; font-size: clamp(13px, 3.8vw, 17px); }
+  .brand-emblem { width: 36px; height: 36px; }
   .bag-button { padding-inline: 7px; gap: 5px; font-size: 13px; }
-  .utility { position: absolute; inset: 100% 0 auto; display: grid; gap: 3px; justify-content: stretch; padding: 8px 14px 14px; background: #10100f; border-bottom: 1px solid #50473a; box-shadow: 0 14px 26px #0009; visibility: hidden; opacity: 0; transform: translateY(-5px); transition: opacity .22s ease, transform .22s ease, visibility .22s; }
-  .utility.mobile-open { visibility: visible; opacity: 1; transform: none; }
-  .utility a { justify-content: flex-start; min-height: 48px; font-size: 16px; }
+  .header-menu { position: static; }
+  .utility { inset: calc(100% + 4px) max(10px, env(safe-area-inset-right)) auto max(10px, env(safe-area-inset-left)); width: auto; }
 }
 
 @media (max-width: 355px) {

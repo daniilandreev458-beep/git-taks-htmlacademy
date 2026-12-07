@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f4f2ee">
   <meta name="description" content="daniil.mode2027 — одежда для своего ритма.">
   <title>daniil.mode2027 — одежда для своего ритма</title>
-  <link rel="stylesheet" href="styles.css?v=sizing-footer-v1">
+  <link rel="stylesheet" href="styles.css?v=brand-menu-v1">
 </head>
 <body id="top">
   <div class="announcement" role="img" aria-label="DROP 01 — дата выхода 1 января 2027">
@@ -26,14 +26,21 @@
     </div>
   </div>
   <header class="topbar">
-    <button class="menu-toggle" type="button" aria-label="Открыть меню навигации" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span></button>
-    <a class="wordmark brand-button" href="#top" aria-label="daniil.mode2027 — главная">daniil<span>.</span>mode2027</a>
-    <nav class="utility" id="site-navigation" aria-label="Основная навигация">
-      <a href="#collection">Коллекция</a>
-      <a href="#about">О бренде</a>
-      <a href="#service">Доставка и возврат</a>
-      <a href="#support">Поддержка</a>
-    </nav>
+    <a class="wordmark brand-button" href="#top" aria-label="daniil.mode2027 — главная">
+      <img class="brand-emblem" src="brand-emblem.png" alt="" width="44" height="44">
+      <span class="brand-name">daniil<span>.</span>mode2027</span>
+    </a>
+    <div class="header-menu">
+      <button class="menu-toggle" type="button" aria-label="Открыть меню навигации" aria-controls="site-navigation" aria-expanded="false">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <nav class="utility" id="site-navigation" aria-label="Основная навигация">
+        <a href="#collection">Коллекция</a>
+        <a href="#about">О бренде</a>
+        <a href="#service">Доставка и возврат</a>
+        <a href="#support">Поддержка</a>
+      </nav>
+    </div>
     <a class="bag-button" href="bag.html" aria-label="Сумка, 0 товаров">
       <svg class="bag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M5 8h14l1.5 13h-17L5 8Z"/>
@@ -188,6 +195,6 @@
   </footer>
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="catalog.js"></script>
-  <script src="script.js?v=product-detail-v1"></script>
+  <script src="script.js?v=brand-menu-v1"></script>
 </body>
 </html>
