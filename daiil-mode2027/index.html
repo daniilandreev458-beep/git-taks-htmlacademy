@@ -2,14 +2,14 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f2ee">
   <meta name="description" content="daniil.mode2027 — одежда для своего ритма.">
   <title>daniil.mode2027 — одежда для своего ритма</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=layout-20261207">
 </head>
 <body id="top">
   <div class="announcement" role="img" aria-label="DROP 01 — дата выхода 1 января 2027">
@@ -30,14 +30,20 @@
   </div>
   <header class="topbar">
     <button class="menu-toggle" type="button" aria-label="Открыть меню навигации" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span></button>
-    <a class="wordmark" href="#top" aria-label="daniil.mode2027 — главная">daniil<span>.</span>mode2027</a>
+    <a class="wordmark brand-button" href="#top" aria-label="daniil.mode2027 — главная">daniil<span>.</span>mode2027</a>
     <nav class="utility" id="site-navigation" aria-label="Основная навигация">
       <a href="#collection">Коллекция</a>
       <a href="#about">О бренде</a>
+      <a href="#service">Доставка и возврат</a>
       <a href="#support">Поддержка</a>
-      <a href="#service">Доставка</a>
-      <a class="bag-button" href="bag.html" target="_blank" rel="noopener" aria-label="Открыть сумку в новой вкладке">СУМКА <span class="bag-count">0</span></a>
     </nav>
+    <a class="bag-button" href="bag.html" aria-label="Сумка, 0 товаров">
+      <svg class="bag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 8h14l1.5 13h-17L5 8Z"/>
+        <path d="M9 10V6a3 3 0 0 1 6 0v4"/>
+      </svg>
+      <span class="bag-label">Сумка</span><span class="bag-count" aria-hidden="true">0</span>
+    </a>
   </header>
 
   <main>
@@ -61,10 +67,10 @@
         <h2>Drop 01</h2>
         <p class="collection-copy">Первая форма. Базовые вещи с характером, созданные для движения и повседневной жизни.</p>
         <nav class="category-nav" aria-label="Категории товаров">
-          <button class="category active" data-filter="all">Все вещи <span>07</span></button>
-          <button class="category" data-filter="tops">Верх <span>04</span></button>
-          <button class="category" data-filter="bottoms">Низ <span>01</span></button>
-          <button class="category" data-filter="accessories">Аксессуары <span>02</span></button>
+          <button class="category active" type="button" data-filter="all" aria-pressed="true">Все вещи <span>07</span></button>
+          <button class="category" type="button" data-filter="tops" aria-pressed="false">Верх <span>04</span></button>
+          <button class="category" type="button" data-filter="bottoms" aria-pressed="false">Низ <span>01</span></button>
+          <button class="category" type="button" data-filter="accessories" aria-pressed="false">Аксессуары <span>02</span></button>
         </nav>
         <details class="size-guide">
           <summary>Размерная сетка</summary>
@@ -159,6 +165,6 @@
   <footer><a class="wordmark footer-mark" href="#top">daniil<span>.</span>mode2027</a><span>СОЗДАНО ДЛЯ ТВОЕГО ДВИЖЕНИЯ · 2027</span><a href="privacy.html">ДАННЫЕ</a><a href="#top">НАВЕРХ ↑</a></footer>
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="catalog.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=layout-20261207"></script>
 </body>
 </html>

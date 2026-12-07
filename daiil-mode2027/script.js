@@ -4,6 +4,7 @@ const menuButton = document.querySelector('.menu-toggle');
 const bagCount = document.querySelector('.bag-count');
 const bagButton = document.querySelector('.bag-button');
 const toast = document.querySelector('.toast');
+const siteNavigation = document.querySelector('#site-navigation');
 const storageKey = 'daiil.mode2027.cart';
 let toastTimer;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -19,9 +20,10 @@ function readCart() {
 }
 
 function updateBagBadge() {
-  const count = readCart().reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+  const count = readCart().reduce((sum, item) => sum + (Number(item?.quantity) || 0), 0);
+  const itemWord = { one: 'товар', few: 'товара', many: 'товаров' }[new Intl.PluralRules('ru').select(count)] || 'товаров';
   bagCount.textContent = String(count);
-  bagButton.setAttribute('aria-label', 'Открыть сумку в новой вкладке, ' + count + ' товаров');
+  bagButton.setAttribute('aria-label', 'Сумка, ' + count + ' ' + itemWord);
 }
 
 function showToast(message) {
@@ -56,8 +58,11 @@ document.querySelectorAll('.product-photo').forEach((photo) => {
 
 filterButtons.forEach((button) => {
   button.addEventListener('click', () => {
-    filterButtons.forEach((item) => item.classList.remove('active'));
-    button.classList.add('active');
+    filterButtons.forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle('active', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    });
     const filter = button.dataset.filter;
     cards.forEach((card) => {
       card.hidden = filter !== 'all' && card.dataset.category !== filter;
@@ -65,25 +70,36 @@ filterButtons.forEach((button) => {
   });
 });
 
-const siteNavigation = document.querySelector('#site-navigation');
-menuButton.addEventListener('click', () => {
-  const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-  menuButton.setAttribute('aria-expanded', String(!isOpen));
-  menuButton.setAttribute('aria-label', isOpen ? 'Открыть меню навигации' : 'Закрыть меню навигации');
-  siteNavigation.classList.toggle('mobile-open', !isOpen);
+function setMenuOpen(open) {
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Закрыть меню навигации' : 'Открыть меню навигации');
+  siteNavigation.classList.toggle('mobile-open', open);
+}
+
+menuButton.addEventListener('click', () => setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true'));
+siteNavigation.addEventListener('click', (event) => {
+  if (event.target.closest('a')) setMenuOpen(false);
 });
-siteNavigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-  menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Открыть меню навигации');
-  siteNavigation.classList.remove('mobile-open');
-}));
+document.querySelector('.brand-button').addEventListener('click', () => setMenuOpen(false));
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.setAttribute('aria-label', 'Открыть меню навигации');
-    siteNavigation.classList.remove('mobile-open');
+  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+    setMenuOpen(false);
+    menuButton.focus();
   }
 });
+
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const sectionEntry = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('section-enter');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.product-card, .story-intro, .story-card, .service-grid article, .support-contact')
+    .forEach((element) => sectionEntry.observe(element));
+}
 
 document.querySelectorAll('.add-to-bag').forEach((button) => {
   button.addEventListener('click', () => {
@@ -131,4 +147,5 @@ document.querySelectorAll('.add-to-bag').forEach((button) => {
 });
 
 window.addEventListener('storage', updateBagBadge);
+window.addEventListener('pageshow', updateBagBadge);
 updateBagBadge();
