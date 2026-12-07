@@ -33,6 +33,7 @@ if (Object.hasOwn(modelDetails, modelId)) {
   view.querySelector('.product-page-price').textContent = available ? model.price.toLocaleString('ru-RU') + ' ₽' : 'Скоро в коллекции';
   view.querySelector('.product-page-care').textContent = model.care || 'Состав, размеры и цена появятся перед запуском.';
   view.querySelector('#detail-sizes').hidden = !model.size;
+  view.querySelector('#detail-size-guide').hidden = !model.size;
   view.querySelector('.product-detail-add').hidden = !available;
 
   const angles = [
