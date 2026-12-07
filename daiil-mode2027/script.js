@@ -103,7 +103,7 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
 
 document.querySelectorAll('.add-to-bag').forEach((button) => {
   button.addEventListener('click', () => {
-    const card = button.closest('.product-card');
+    const card = button.closest('[data-product-id]');
     const sizeSelect = card.querySelector('.product-size');
     const size = sizeSelect ? sizeSelect.value : '';
     const colorSelect = card.querySelector('.product-color');
@@ -118,11 +118,11 @@ document.querySelectorAll('.add-to-bag').forEach((button) => {
       id: card.dataset.productId,
       size,
       color,
-      name: card.querySelector('h3').textContent.trim(),
-      description: card.querySelector('.product-meta p').textContent.trim(),
+      name: card.querySelector('h3, .product-name').textContent.trim(),
+      description: card.querySelector('.product-meta p, .product-description').textContent.trim(),
       price: Number(card.dataset.price),
       quantity: 1,
-      image: card.querySelector('.product-photo').getAttribute('src'),
+      image: card.dataset.cover || card.querySelector('.product-photo').getAttribute('src'),
     };
     const cart = readCart();
     const existing = cart.find((entry) => entry.id === item.id && (entry.size || '') === size && (entry.color || '') === color);
@@ -137,15 +137,26 @@ document.querySelectorAll('.add-to-bag').forEach((button) => {
     }
     updateBagBadge();
     button.classList.add('added');
-    button.textContent = '✓';
+    const isDetail = button.classList.contains('product-detail-add');
+    button.textContent = isDetail ? '✓ В сумке' : '✓';
     showToast(item.name + (size ? ' · ' + size : '') + ' добавлено в сумку');
-    window.setTimeout(() => {
+    window.clearTimeout(button.resetLabelTimer);
+    button.resetLabelTimer = window.setTimeout(() => {
       button.classList.remove('added');
-      button.textContent = '+';
-    }, 1000);
+      button.textContent = isDetail ? 'Добавить в сумку' : '+';
+    }, 1600);
   });
 });
 
 window.addEventListener('storage', updateBagBadge);
 window.addEventListener('pageshow', updateBagBadge);
 updateBagBadge();
+
+const sizeGuide = document.querySelector('#sizes');
+if (sizeGuide) {
+  const openSizeGuide = () => {
+    if (location.hash === '#sizes') sizeGuide.open = true;
+  };
+  window.addEventListener('hashchange', openSizeGuide);
+  openSizeGuide();
+}
