@@ -31,7 +31,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   top: 0;
   z-index: 20;
   display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 12px;
   align-items: center;
   min-height: 72px;
@@ -51,12 +51,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
   text-decoration: none;
   transition: background-color .22s ease, color .22s ease, border-color .22s ease;
 }
-.brand-button { justify-self: start; gap: 8px; padding: 0 12px 0 6px; background: #e8dcc5; color: #171410; font-size: 18px; }
+.brand-button { justify-self: center; gap: 8px; padding: 0 12px 0 6px; background: #e8dcc5; color: #171410; font-size: 18px; }
 .brand-button .brand-name { color: inherit; }
 .brand-button .brand-name span { color: #6a4828; }
 .brand-button:hover { background: #f9f2e5; }
 .brand-emblem { display: block; width: 44px; height: 44px; object-fit: contain; }
-.header-menu { position: relative; }
+.header-menu { position: relative; justify-self: start; }
 .utility {
   position: absolute;
   inset: calc(100% + 10px) auto auto 0;
@@ -93,7 +93,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .utility { inset: calc(100% + 4px) max(10px, env(safe-area-inset-right)) auto max(10px, env(safe-area-inset-left)); width: auto; }
 }
 
-@media (max-width: 355px) {
+@media (max-width: 380px) {
   .bag-label { display: none; }
 }
 
