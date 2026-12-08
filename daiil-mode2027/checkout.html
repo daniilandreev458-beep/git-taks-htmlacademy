@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080808">
   <meta name="description" content="Оформление заказа daniil.mode2027.">
+  <meta name="order-api-url" content="">
   <title>Оформление заказа — daniil.mode2027</title>
   <link rel="stylesheet" href="styles.css?v=sizing-footer-v1">
 </head>
@@ -28,6 +29,7 @@
         <label>Telegram для связи<input name="telegram" required maxlength="64" placeholder="@username"></label>
         <p class="form-note">Проверьте данные заказа, затем отправьте письмо из своего почтового приложения.</p>
         <button class="checkout-button form-submit" type="submit" disabled>Заказать <span aria-hidden="true">↗</span></button>
+        <p id="checkout-hint" class="checkout-hint" role="status">Заполните контакты и проверьте заказ.</p>
       </form>
       <aside class="checkout-order">
         <span class="checkout-order-label">ВАШ ЗАКАЗ</span>
@@ -38,7 +40,6 @@
           <a id="email-order" class="checkout-button">Отправить заказ по email <span aria-hidden="true">↗</span></a>
           <button type="button" class="copy-order-button" id="copy-order">Скопировать данные заказа</button>
         </div>
-        <p id="checkout-hint" class="checkout-hint" role="status">Заполните контакты и проверьте заказ.</p>
       </aside>
     </div>
     <p class="bag-support">ВОПРОСЫ? <a href="mailto:gorinich589@gmail.com"><svg class="email-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.7 7 6.7 5.4a2.5 2.5 0 0 0 3.2 0L20.3 7"/></svg>gorinich589@gmail.com</a></p>
@@ -71,6 +72,6 @@
     <p class="store-footer-copy">© daniil.mode2027</p>
   </footer>
   <script src="catalog.js"></script>
-  <script src="checkout.js?v=orders-email-20261207"></script>
+  <script src="checkout.js?v=order-form-v2"></script>
 </body>
 </html>

@@ -6,6 +6,8 @@ const totalNode = document.querySelector('#checkout-total');
 const hint = document.querySelector('#checkout-hint');
 const supportEmail = 'gorinich589@gmail.com';
 const formatPrice = (value) => Number(value).toLocaleString('ru-RU') + ' ₽';
+const endpoint = document.querySelector('meta[name="order-api-url"]').content.trim();
+const directOrder = endpoint.startsWith('https://');
 
 let savedCart;
 try {
@@ -45,7 +47,14 @@ if (cart.length === 0) {
 const actions = document.querySelector('#checkout-actions');
 const emailOrder = document.querySelector('#email-order');
 const copyOrder = document.querySelector('#copy-order');
+const customerFields = form.querySelectorAll('input, textarea');
 let draft = '';
+let lastPayload;
+let requestId;
+
+if (directOrder) {
+  form.querySelector('.form-note').textContent = 'Отправим заявку и пришлём подтверждение на указанную почту. Оплата на сайте не списывается.';
+}
 
 function makeOrderDraft(customer) {
   const details = cart.map((item) => {
@@ -60,11 +69,59 @@ function makeOrderDraft(customer) {
   ].join('\n');
 }
 
-form.addEventListener('submit', (event) => {
+async function sendOrder(customer) {
+  const items = cart.map(({ id, size, quantity }) => ({ id, size, quantity }));
+  const payload = JSON.stringify({ customer, items });
+  if (payload !== lastPayload) {
+    requestId = crypto.randomUUID();
+    lastPayload = payload;
+  }
+
+  submit.disabled = true;
+  customerFields.forEach((field) => { field.disabled = true; });
+  hint.textContent = 'Отправляем заявку…';
+
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ requestId, customer, items }),
+      credentials: 'omit',
+      redirect: 'error',
+      signal: AbortSignal.timeout(60000),
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || result?.orderId !== 'DM-' + requestId.toUpperCase()) {
+      throw new Error(result?.message || 'Не удалось подтвердить отправку. Повторите попытку с теми же данными.');
+    }
+
+    hint.textContent = 'Заявка отправлена. Подтверждение придёт на почту. Оплата не списана.';
+    try {
+      // Another tab may have updated the bag while the order was being sent.
+      if (localStorage.getItem(cartKey) === savedCart) localStorage.removeItem(cartKey);
+    } catch {
+      // A storage error does not change the result of a submitted order.
+    }
+  } catch (error) {
+    hint.textContent = error.name === 'TypeError' || error.name === 'TimeoutError'
+      ? 'Не удалось связаться с сервером. Повторите попытку с теми же данными.'
+      : error.message;
+    customerFields.forEach((field) => { field.disabled = false; });
+    submit.disabled = false;
+  }
+}
+
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (submit.disabled || !cart.length || !form.reportValidity()) return;
 
-  draft = makeOrderDraft(Object.fromEntries(new FormData(form)));
+  const customer = Object.fromEntries(new FormData(form));
+  if (directOrder) {
+    await sendOrder(customer);
+    return;
+  }
+
+  draft = makeOrderDraft(customer);
   const subject = encodeURIComponent('Заказ — daniil.mode2027');
   emailOrder.href = 'mailto:' + supportEmail + '?subject=' + subject + '&body=' + encodeURIComponent(draft);
   actions.hidden = false;
