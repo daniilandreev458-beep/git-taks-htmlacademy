@@ -5,6 +5,7 @@ const countLabel = document.querySelector('#bag-count-label');
 const itemsContainer = document.querySelector('#bag-items');
 const totalLabel = document.querySelector('#bag-total');
 const checkoutButton = document.querySelector('#checkout-button');
+const clearBagButton = document.querySelector('#clear-bag-button');
 const toast = document.querySelector('.toast');
 let cartItems = readCart();
 
@@ -34,11 +35,13 @@ function itemWord(value) {
   return 'товаров';
 }
 
-function saveCart() {
+function saveCart(items = cartItems) {
   try {
-    localStorage.setItem(storageKey, JSON.stringify(cartItems));
+    localStorage.setItem(storageKey, JSON.stringify(items));
+    return true;
   } catch {
     showToast('Не удалось сохранить изменения');
+    return false;
   }
 }
 
@@ -82,6 +85,7 @@ function renderCart() {
   countLabel.textContent = totalUnits + ' ' + itemWord(totalUnits);
   totalLabel.textContent = formatPrice(totalPrice);
   checkoutButton.disabled = cartItems.length === 0;
+  clearBagButton.hidden = cartItems.length === 0;
   itemsContainer.replaceChildren();
 
   if (cartItems.length === 0) {
@@ -139,6 +143,13 @@ function renderCart() {
     itemsContainer.append(row);
   });
 }
+
+clearBagButton.addEventListener('click', () => {
+  if (!cartItems.length || !saveCart([])) return;
+  cartItems = [];
+  document.querySelector('#bag-heading').focus({ preventScroll: true });
+  renderCart();
+});
 
 checkoutButton.addEventListener('click', () => {
   if (cartItems.length === 0) return;
