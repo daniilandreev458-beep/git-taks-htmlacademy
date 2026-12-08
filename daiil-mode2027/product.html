@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080808">
   <title>Товар — daniil.mode2027</title>
-  <link rel="stylesheet" href="styles.css?v=center-brand-v2">
+  <link rel="stylesheet" href="styles.css?v=product-gallery-v1">
   <script defer src="catalog.js"></script>
-  <script defer src="product.js?v=product-sizing-v1"></script>
+  <script defer src="product.js?v=product-gallery-v1"></script>
   <script defer src="script.js?v=brand-menu-v1"></script>
 </head>
 <body>
@@ -37,9 +37,13 @@
     <p id="product-fallback" role="status">Загружаем товар…</p>
     <noscript><p>Для просмотра этой страницы нужен JavaScript. <a href="index.html#collection">Вернуться в коллекцию</a>.</p></noscript>
     <article class="product-page-layout" id="product-view" hidden>
-      <figure class="product-gallery">
-        <img id="product-gallery-main" width="1122" height="1402" alt="">
-        <div class="product-gallery-choices" id="product-gallery-choices" role="group" aria-label="Ракурсы товара"></div>
+      <figure class="product-gallery" aria-label="Фотографии товара">
+        <div class="product-gallery-frame">
+          <div class="product-gallery-track" id="product-gallery-track" role="group" aria-label="Ракурсы товара" tabindex="0"></div>
+          <button class="product-gallery-arrow product-gallery-prev" type="button" aria-controls="product-gallery-track" aria-label="Предыдущее фото" hidden><span aria-hidden="true">‹</span></button>
+          <button class="product-gallery-arrow product-gallery-next" type="button" aria-controls="product-gallery-track" aria-label="Следующее фото" hidden><span aria-hidden="true">›</span></button>
+          <span class="product-gallery-position" role="status" hidden></span>
+        </div>
         <figcaption class="product-gallery-caption">ИИ-визуализация модели</figcaption>
       </figure>
       <div class="product-page-info">

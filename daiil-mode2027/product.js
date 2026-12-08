@@ -19,8 +19,11 @@ if (Object.hasOwn(modelDetails, modelId)) {
     ...detail,
   };
   const view = document.querySelector('#product-view');
-  const mainPhoto = document.querySelector('#product-gallery-main');
-  const choices = document.querySelector('#product-gallery-choices');
+  const gallery = view.querySelector('.product-gallery');
+  const track = gallery.querySelector('#product-gallery-track');
+  const previous = gallery.querySelector('.product-gallery-prev');
+  const next = gallery.querySelector('.product-gallery-next');
+  const positionLabel = gallery.querySelector('.product-gallery-position');
   const available = Number(model.price) > 0;
   document.title = model.name + ' — daniil.mode2027';
   view.dataset.productId = modelId;
@@ -40,37 +43,48 @@ if (Object.hasOwn(modelDetails, modelId)) {
     { label: 'Спереди', src: model.image },
     { label: 'Сзади под углом', src: 'assets/product-' + modelId + '-angle.jpg' },
   ];
-  const buttons = [];
-
-  function showAngle(index) {
-    mainPhoto.src = angles[index].src;
-    mainPhoto.alt = model.name + ', вид ' + angles[index].label.toLowerCase();
-    buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+  function currentPhoto() {
+    return Math.min(track.children.length - 1, Math.round(track.scrollLeft / (track.clientWidth || 1)));
   }
 
-  angles.forEach((angle, index) => {
-    const button = document.createElement('button');
-    const preview = document.createElement('img');
-    const label = document.createElement('span');
-    button.className = 'product-gallery-choice';
-    button.type = 'button';
-    label.textContent = angle.label;
-    preview.src = angle.src;
-    preview.alt = '';
-    preview.width = 52;
-    preview.height = 65;
-    button.append(preview, label);
-    button.addEventListener('click', () => showAngle(index));
-    if (index > 0) preview.addEventListener('error', () => {
-      button.hidden = true;
-      if (button.getAttribute('aria-pressed') === 'true') showAngle(0);
+  function updateGallery() {
+    const count = track.children.length;
+    previous.hidden = next.hidden = positionLabel.hidden = count < 2;
+    track.tabIndex = count > 1 ? 0 : -1;
+    const label = (currentPhoto() + 1) + ' / ' + count;
+    if (positionLabel.textContent !== label) positionLabel.textContent = label;
+  }
+
+  function movePhoto(direction) {
+    const count = track.children.length;
+    const target = (currentPhoto() + direction + count) % count;
+    track.scrollTo({ left: target * track.clientWidth });
+  }
+
+  angles.forEach((angle) => {
+    const photo = document.createElement('img');
+    photo.alt = model.name + ', вид ' + angle.label.toLowerCase();
+    photo.width = 1122;
+    photo.height = 1402;
+    photo.draggable = false;
+    photo.addEventListener('error', () => {
+      photo.remove();
+      updateGallery();
     }, { once: true });
-    buttons.push(button);
-    choices.append(button);
+    photo.src = angle.src;
+    track.append(photo);
   });
-  showAngle(0);
+  previous.addEventListener('click', () => movePhoto(-1));
+  next.addEventListener('click', () => movePhoto(1));
+  track.addEventListener('scroll', updateGallery, { passive: true });
+  gallery.addEventListener('keydown', (event) => {
+    if (track.children.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    movePhoto(event.key === 'ArrowLeft' ? -1 : 1);
+  });
   modelFallback.hidden = true;
   view.hidden = false;
+  updateGallery();
 } else {
   modelFallback.textContent = 'Такого товара нет в коллекции.';
 }
