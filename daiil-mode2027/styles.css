@@ -360,7 +360,7 @@ footer > a:last-child { color: inherit; text-decoration: none; }
 .announcement:hover .announcement-track { animation-play-state: paused; }
 .announcement-set { display: flex; flex: 0 0 auto; align-items: center; }
 .announcement-item { flex: 0 0 auto; padding-inline: 24px; text-align: center; font-size: 12px; letter-spacing: .12em; white-space: nowrap; }
-.announcement-item i { margin: 0 12px; color: #8e8067; font-size: 12px; font-style: normal; }
+.announcement-emblem { width: 20px; height: 20px; margin-inline: 8px; vertical-align: middle; object-fit: contain; }
 @keyframes announcement-marquee { to { transform: translateX(-50%); } }
 
 /* Brand story and support footer */
