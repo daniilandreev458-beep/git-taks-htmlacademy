@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#10100f">
+  <title>Страница не найдена</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #10100f; color: #f3efe6; font: 16px/1.5 system-ui, sans-serif; }
+    main { width: min(100% - 32px, 640px); margin: clamp(24px, 6vh, 60px) auto; }
+    a { color: #e8ddc6; text-underline-offset: .25em; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 750; text-decoration: none; }
+    .brand img { width: 40px; height: 40px; }
+    h1 { margin: 4px 0 12px; font-size: clamp(28px, 7vw, 48px); line-height: 1.08; letter-spacing: -.04em; }
+    h2 { margin: 0; font-size: 19px; }
+    .error-code { margin: 18px 0 4px; color: #cfbc96; }
+    .game { margin-top: 24px; padding: clamp(10px, 3vw, 20px); border: 1px solid #534939; border-radius: 14px; background: #191714; }
+    .game-header, .game-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .game-score { margin: 0; color: #e8ddc6; font-variant-numeric: tabular-nums; }
+    .game-arena { display: block; width: 100%; height: auto; margin: 12px 0; border: 1px solid #54483a; border-radius: 9px; background: #10100f; touch-action: pan-y; cursor: ew-resize; }
+    button { min-height: 44px; padding: 8px 18px; border: 1px solid #e8ddc6; border-radius: 8px; background: #e8ddc6; color: #171410; font: inherit; font-weight: 700; cursor: pointer; }
+    :focus-visible { outline: 2px solid #ffd391; outline-offset: 3px; }
+    #game-instructions, #game-status { margin: 0; color: #d3c7b1; font-size: 14px; }
+    #game-status { margin-top: 8px; min-height: 1.5em; }
+    .embedded main { width: 100%; margin: 0; }
+    .embedded .game { margin: 0; border: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header id="store-brand" hidden>
+      <a class="brand" href="/git-taks-htmlacademy/daiil-mode2027/">
+        <img alt="" width="40" height="40"> daniil.mode2027
+      </a>
+    </header>
+    <div id="error-page">
+      <p class="error-code">Ошибка 404</p>
+      <h1>Страница не найдена</h1>
+      <a id="return-link" href="/git-taks-htmlacademy/">Вернуться на главную</a>
+    </div>
+
+    <section class="game" id="game" aria-labelledby="game-title" hidden>
+      <div class="game-header">
+        <h2 id="game-title">Поймай Drop 01</h2>
+        <p class="game-score">Поймано <strong id="score">0</strong> · Попытки <strong id="lives">3</strong></p>
+      </div>
+      <canvas class="game-arena" id="arena" width="600" height="380" tabindex="0" aria-label="Игровое поле" aria-describedby="game-instructions">Игровое поле недоступно в этом браузере.</canvas>
+      <div class="game-controls">
+        <button id="game-button" type="button">Начать игру</button>
+        <p id="game-instructions">Лови эмблемы и одежду. Двигай корзину пальцем или клавишами ← и →.</p>
+      </div>
+      <p id="game-status" role="status"></p>
+    </section>
+  </main>
+  <script>
+    const shopPath = '/git-taks-htmlacademy/daiil-mode2027/';
+    const shopBase = location.protocol === 'file:' ? './' : shopPath;
+    const shopError = location.pathname.startsWith(shopPath) || location.protocol === 'file:';
+    const embedded = shopError && location.pathname.endsWith('/404.html') && new URLSearchParams(location.search).get('game') === 'embed';
+
+    if (shopError) {
+      const returnLink = document.querySelector('#return-link');
+      returnLink.href = shopBase + 'index.html#collection';
+      returnLink.textContent = 'Вернуться в коллекцию';
+      const brand = document.querySelector('#store-brand');
+      brand.querySelector('a').href = shopBase + 'index.html';
+      brand.querySelector('img').src = shopBase + 'brand-emblem.png';
+      brand.hidden = embedded;
+      document.querySelector('#error-page').hidden = embedded;
+      document.body.classList.toggle('embedded', embedded);
+      document.title = (embedded ? 'Поймай Drop 01' : 'Страница не найдена') + ' — daniil.mode2027';
+      const canvas = document.querySelector('#arena');
+      const context = canvas.getContext('2d');
+      if (context) setupGame(canvas, context);
+    }
+
+    function setupGame(canvas, context) {
+      const width = canvas.width;
+      const height = canvas.height;
+      const basketWidth = 84;
+      const basketY = height - 46;
+      const itemSize = 46;
+      const button = document.querySelector('#game-button');
+      const scoreLabel = document.querySelector('#score');
+      const livesLabel = document.querySelector('#lives');
+      const status = document.querySelector('#game-status');
+      const keys = new Set();
+      const images = [
+        'brand-emblem.png',
+        'assets/product-hoodie-logo.jpg',
+        'assets/product-tee-logo.jpg',
+        'assets/product-pants-logo.jpg',
+        'assets/product-tote-logo.jpg',
+        'assets/product-overshirt-logo.jpg',
+        'assets/product-longsleeve-logo.jpg',
+        'assets/product-cap-logo.jpg',
+      ].map((path) => {
+        const image = new Image();
+        image.src = shopBase + path;
+        return image;
+      });
+      let basketX = width / 2;
+      let items = [];
+      let score = 0;
+      let lives = 3;
+      let state = 'ready';
+      let previousTime = null;
+      let timeUntilDrop = 0;
+      let spriteIndex = 0;
+      let animation;
+
+      function moveBasket(x) {
+        const limit = basketWidth / 2 + 8;
+        basketX = Math.max(limit, Math.min(width - limit, x));
+      }
+
+      function draw() {
+        context.clearRect(0, 0, width, height);
+        context.strokeStyle = '#534939';
+        context.lineWidth = 2;
+        context.beginPath();
+        context.moveTo(12, basketY + 27);
+        context.lineTo(width - 12, basketY + 27);
+        context.stroke();
+
+        for (const item of items) {
+          const x = item.x - itemSize / 2;
+          const image = images[item.sprite];
+          if (item.sprite === 0 && image.naturalWidth) {
+            context.drawImage(image, x, item.y, itemSize, itemSize);
+          } else {
+            context.fillStyle = '#e8ddc6';
+            context.fillRect(x, item.y, itemSize, itemSize);
+            if (image.naturalWidth) {
+              const scale = (itemSize - 4) / Math.max(image.naturalWidth, image.naturalHeight);
+              const w = image.naturalWidth * scale;
+              const h = image.naturalHeight * scale;
+              context.drawImage(image, item.x - w / 2, item.y + (itemSize - h) / 2, w, h);
+            } else {
+              context.fillStyle = '#171410';
+              context.font = 'bold 16px system-ui';
+              context.textAlign = 'center';
+              context.fillText('DM', item.x, item.y + 29);
+            }
+          }
+        }
+
+        const left = basketX - basketWidth / 2;
+        const right = basketX + basketWidth / 2;
+        context.fillStyle = '#e8ddc6';
+        context.beginPath();
+        context.moveTo(left, basketY);
+        context.lineTo(right, basketY);
+        context.lineTo(right - 10, basketY + 26);
+        context.lineTo(left + 10, basketY + 26);
+        context.closePath();
+        context.fill();
+        context.strokeStyle = '#534939';
+        context.lineWidth = 2;
+        for (const offset of [-16, 0, 16]) {
+          context.beginPath();
+          context.moveTo(basketX + offset, basketY + 7);
+          context.lineTo(basketX + offset, basketY + 19);
+          context.stroke();
+        }
+      }
+
+      function frame(time) {
+        const elapsed = previousTime === null ? 0 : Math.min((time - previousTime) / 1000, 0.05);
+        previousTime = time;
+        const direction = Number(keys.has('ArrowRight')) - Number(keys.has('ArrowLeft'));
+        moveBasket(basketX + direction * 430 * elapsed);
+        timeUntilDrop -= elapsed;
+        if (timeUntilDrop <= 0) {
+          items.push({ x: 32 + Math.random() * (width - 64), y: -itemSize, sprite: spriteIndex });
+          spriteIndex = (spriteIndex + 1) % images.length;
+          timeUntilDrop = Math.max(0.65, 1.2 - score * 0.018);
+        }
+
+        const fallSpeed = Math.min(290, 135 + score * 7);
+        for (let index = items.length - 1; index >= 0; index--) {
+          const item = items[index];
+          item.y += fallSpeed * elapsed;
+          if (item.y + itemSize < basketY) continue;
+          items.splice(index, 1);
+          if (Math.abs(item.x - basketX) <= basketWidth / 2 + itemSize / 4) {
+            scoreLabel.textContent = ++score;
+          } else {
+            livesLabel.textContent = --lives;
+            if (lives === 0) break;
+          }
+        }
+        draw();
+        if (lives > 0) {
+          animation = requestAnimationFrame(frame);
+        } else {
+          state = 'finished';
+          keys.clear();
+          button.textContent = 'Играть снова';
+          status.textContent = 'Игра окончена. Поймано: ' + score + '.';
+        }
+      }
+
+      function pause() {
+        if (state !== 'playing') return;
+        state = 'paused';
+        cancelAnimationFrame(animation);
+        keys.clear();
+        button.textContent = 'Продолжить';
+        status.textContent = 'Игра на паузе.';
+      }
+
+      button.addEventListener('click', () => {
+        if (state === 'playing') {
+          pause();
+          return;
+        }
+        if (state !== 'paused') {
+          basketX = width / 2;
+          items = [];
+          scoreLabel.textContent = score = 0;
+          livesLabel.textContent = lives = 3;
+          timeUntilDrop = 0.2;
+          spriteIndex = 0;
+        }
+        state = 'playing';
+        previousTime = null;
+        button.textContent = 'Пауза';
+        status.textContent = '';
+        canvas.focus({ preventScroll: true });
+        animation = requestAnimationFrame(frame);
+      });
+
+      canvas.addEventListener('keydown', (event) => {
+        if (state !== 'playing' || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        if (!event.repeat) {
+          moveBasket(basketX + (event.key === 'ArrowLeft' ? -24 : 24));
+          draw();
+        }
+        keys.add(event.key);
+      });
+      canvas.addEventListener('keyup', (event) => keys.delete(event.key));
+      canvas.addEventListener('blur', () => keys.clear());
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pause();
+      });
+      if (embedded) window.addEventListener('pagehide', pause);
+
+      function moveWithPointer(event) {
+        const bounds = canvas.getBoundingClientRect();
+        moveBasket((event.clientX - bounds.left) * width / bounds.width);
+      }
+
+      canvas.addEventListener('pointerdown', (event) => {
+        if (state !== 'playing' || !event.isPrimary || event.button !== 0) return;
+        canvas.setPointerCapture(event.pointerId);
+        moveWithPointer(event);
+      });
+      canvas.addEventListener('pointermove', (event) => {
+        if (state === 'playing' && canvas.hasPointerCapture(event.pointerId)) moveWithPointer(event);
+      });
+
+      document.querySelector('#game').hidden = false;
+      draw();
+    }
+  </script>
+</body>
+</html>

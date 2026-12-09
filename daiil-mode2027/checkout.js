@@ -14,6 +14,7 @@ try {
   savedCart = localStorage.getItem(cartKey);
 } catch {
   savedCart = null;
+  window.dmShowErrorGame?.('Не удалось открыть сохранённую сумку.', hint);
 }
 
 let cart = [];
@@ -27,6 +28,7 @@ try {
   }
 } catch {
   cart = [];
+  window.dmShowErrorGame?.('Не удалось прочитать сохранённую сумку.', hint);
 }
 
 for (const item of cart) {
@@ -108,6 +110,7 @@ async function sendOrder(customer) {
       : error.message;
     customerFields.forEach((field) => { field.disabled = false; });
     submit.disabled = false;
+    window.dmShowErrorGame?.(hint.textContent, hint);
   }
 }
 
@@ -144,5 +147,6 @@ copyOrder.addEventListener('click', async () => {
     hint.textContent = 'Данные заказа скопированы. Отправьте их на ' + supportEmail + '.';
   } catch {
     hint.textContent = 'Не удалось скопировать данные. Используйте кнопку «Отправить заказ по email».';
+    window.dmShowErrorGame?.(hint.textContent, hint);
   }
 });

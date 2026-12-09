@@ -135,6 +135,7 @@ document.querySelectorAll('.add-to-bag').forEach((button) => {
       localStorage.setItem(storageKey, JSON.stringify(cart));
     } catch {
       showToast('Не удалось сохранить сумку в браузере');
+      window.dmShowErrorGame?.('Не удалось сохранить сумку в браузере.');
       return;
     }
     updateBagBadge();

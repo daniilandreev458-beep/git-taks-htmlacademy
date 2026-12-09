@@ -18,6 +18,7 @@ function readCart() {
           .map((item) => ({ ...item, price: Number(item.price), quantity: Number(item.quantity), size: item.size || '' }))
       : [];
   } catch {
+    window.dmShowErrorGame?.('Не удалось открыть сохранённую сумку.');
     return [];
   }
 }
@@ -41,6 +42,7 @@ function saveCart(items = cartItems) {
     return true;
   } catch {
     showToast('Не удалось сохранить изменения');
+    window.dmShowErrorGame?.('Не удалось сохранить изменения в сумке.');
     return false;
   }
 }

@@ -5,8 +5,10 @@ let cart = [];
 
 try {
   const parsed = JSON.parse(localStorage.getItem(cartKey) || '[]');
-  cart = Array.isArray(parsed) ? parsed.filter((item) => item && item.name && Number(item.quantity) > 0) : [];
-} catch { cart = []; }
+  cart = Array.isArray(parsed) ? window.DM_NORMALIZE_CART(parsed).filter((item) => item && item.name && Number(item.quantity) > 0) : [];
+} catch {
+  window.dmShowErrorGame?.('Не удалось прочитать сохранённую сумку.');
+}
 
 const formatPrice = (value) => Number(value).toLocaleString('ru-RU') + ' ₽';
 let total = 0;

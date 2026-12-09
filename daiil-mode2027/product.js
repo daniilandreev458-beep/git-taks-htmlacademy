@@ -87,4 +87,5 @@ if (Object.hasOwn(modelDetails, modelId)) {
   updateGallery();
 } else {
   modelFallback.textContent = 'Такого товара нет в коллекции.';
+  window.dmShowErrorGame?.(modelFallback.textContent, modelFallback);
 }

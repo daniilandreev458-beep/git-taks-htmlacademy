@@ -446,6 +446,10 @@ footer { border-top: 1px solid var(--line); }
 .clear-bag-button { width: 100%; min-height: 44px; margin-top: 10px; padding: 8px 14px; border: 1px solid #50473a; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
 .clear-bag-button:hover { border-color: var(--accent); background: #211d17; }
 .clear-bag-button[hidden] { display: none; }
+.error-game { min-width: 0; margin: 12px 0 20px; padding: 10px 14px; border: 1px solid #534939; border-radius: 9px; background: #191714; color: #e8ddc6; }
+.error-game summary { min-height: 36px; padding: 7px 0; cursor: pointer; }
+.error-game p { margin: 4px 0; color: #e8ddc6; font-size: 14px; }
+.error-game iframe { display: block; width: min(100%, 640px); height: clamp(340px, 85vw, 550px); margin: 10px 0 0; border: 0; border-radius: 8px; }
 .size-picker { display: flex; align-items: center; gap: 9px; margin-top: 12px; color: #74736d; font-size: 12px; letter-spacing: .12em; }
 .size-picker select { min-width: 76px; padding: 7px 9px; border: 1px solid #d5d3cc; border-radius: 0; background: #fff; color: #171715; font: inherit; font-size: 12px; letter-spacing: .06em; cursor: pointer; }
 .size-picker select:focus-visible { outline: 2px solid #9c896a; outline-offset: 2px; }
@@ -700,6 +704,10 @@ footer > a:hover { color: var(--accent); }
 .cart-total-row span, .checkout-order-label { font-size: 13px; }
 .cart-total-row strong { font-size: 22px; white-space: nowrap; }
 .customer-form label { color: #c4c0b7; font-size: 13px; letter-spacing: .04em; }
+.checkout-consent { display: grid; justify-items: start; gap: 8px; }
+.customer-form .checkout-consent label { grid-template-columns: auto 1fr; align-items: start; letter-spacing: 0; text-transform: none; font-size: 14px; cursor: pointer; }
+.customer-form .checkout-consent input { width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0; accent-color: var(--accent); cursor: pointer; }
+.checkout-consent a { color: var(--accent); font-size: 13px; text-underline-offset: 3px; }
 .customer-form input, .customer-form textarea { min-height: 48px; border-radius: 8px; font-size: 16px; }
 .customer-form input::placeholder, .customer-form textarea::placeholder { color: #949085; }
 .form-note, .checkout-hint, .payment-note, .checkout-items p, .payment-status p { color: #c4c0b7; font-size: 14px; line-height: 1.6; }
