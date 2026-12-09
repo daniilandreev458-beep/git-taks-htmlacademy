@@ -106,13 +106,19 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
 document.querySelectorAll('.add-to-bag').forEach((button) => {
   button.addEventListener('click', () => {
     const card = button.closest('[data-product-id]');
+    const sizeChoices = card.querySelector('.size-choices:not([hidden])');
     const sizeSelect = card.querySelector('.product-size');
-    const size = sizeSelect ? sizeSelect.value : '';
+    const size = sizeChoices ? sizeChoices.querySelector('input:checked')?.value : sizeSelect?.value || '';
     const colorSelect = card.querySelector('.product-color');
     const color = colorSelect ? colorSelect.value : '';
     if (card.dataset.sizeRequired === 'true' && !size) {
-      sizeSelect.focus();
-      showToast('Сначала выберите размер');
+      if (sizeChoices) {
+        sizeChoices.querySelector('.size-choices-hint').hidden = false;
+        sizeChoices.querySelector('input').focus();
+      } else {
+        sizeSelect?.focus();
+        showToast('Сначала выберите размер');
+      }
       return;
     }
 

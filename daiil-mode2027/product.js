@@ -1,5 +1,5 @@
 const modelDetails = {
-  hoodie: { size: true, care: 'Предварительная рекомендация: деликатная стирка при 30 °C. Следуйте инструкции на ярлыке изделия.' },
+  hoodie: { size: true, sizeButtons: true, care: 'Предварительная рекомендация: деликатная стирка при 30 °C. Следуйте инструкции на ярлыке изделия.' },
   overshirt: { name: 'Рубашка-куртка «Переход»', description: 'Тёмная рубашка-куртка свободного кроя.' },
   tee: { size: true, care: 'Предварительная рекомендация: стирка при 30 °C с похожими цветами. Следуйте инструкции на ярлыке изделия.' },
   longsleeve: { name: 'Лонгслив «Первый слой»', description: 'Светлый лонгслив со свободной посадкой.' },
@@ -35,9 +35,18 @@ if (Object.hasOwn(modelDetails, modelId)) {
   view.querySelector('.product-description').textContent = model.description;
   view.querySelector('.product-page-price').textContent = available ? model.price.toLocaleString('ru-RU') + ' ₽' : 'Скоро в коллекции';
   view.querySelector('.product-page-care').textContent = model.care || 'Состав, размеры и цена появятся перед запуском.';
-  view.querySelector('#detail-sizes').hidden = !model.size;
-  view.querySelector('#detail-size-guide').hidden = !model.size;
-  view.querySelector('.product-detail-add').hidden = !available;
+  const sizeGuide = view.querySelector('#detail-size-guide');
+  const addButton = view.querySelector('.product-detail-add');
+  view.querySelector('#detail-sizes').hidden = !model.size || model.sizeButtons;
+  sizeGuide.hidden = !model.size;
+  addButton.hidden = !available;
+  if (model.sizeButtons) {
+    const sizes = view.querySelector('.size-choices');
+    const hint = sizes.querySelector('.size-choices-hint');
+    sizes.hidden = false;
+    addButton.before(sizeGuide);
+    sizes.addEventListener('change', () => { hint.hidden = true; });
+  }
 
   const angles = [
     { label: 'Спереди', src: model.image },

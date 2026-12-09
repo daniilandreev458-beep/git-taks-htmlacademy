@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#080808">
   <title>Товар — daniil.mode2027</title>
   <script src="error-game.js?v=1"></script>
-  <link rel="stylesheet" href="styles.css?v=purchase-actions-v2">
+  <link rel="stylesheet" href="styles.css?v=hoodie-sizes-v1">
   <script defer src="catalog.js"></script>
-  <script defer src="product.js?v=error-game-v1"></script>
-  <script defer src="script.js?v=error-game-v1"></script>
+  <script defer src="product.js?v=hoodie-sizes-v1"></script>
+  <script defer src="script.js?v=hoodie-sizes-v1"></script>
 </head>
 <body>
   <header class="topbar">
@@ -57,6 +57,16 @@
             <select class="product-size"><option value="" selected disabled>Выбрать</option><option>S</option><option>M</option><option>L</option><option>XL</option></select>
           </label>
         </div>
+        <fieldset class="size-choices" aria-describedby="hoodie-size-hint" hidden>
+          <legend>Размер</legend>
+          <div class="size-choices-row">
+            <label><input type="radio" name="hoodie-size" value="S"><span>S</span></label>
+            <label><input type="radio" name="hoodie-size" value="M"><span>M</span></label>
+            <label><input type="radio" name="hoodie-size" value="L"><span>L</span></label>
+            <label><input type="radio" name="hoodie-size" value="XL"><span>XL</span></label>
+          </div>
+          <p class="size-choices-hint" id="hoodie-size-hint" role="status" hidden>Выберите размер</p>
+        </fieldset>
         <button class="add-to-bag product-detail-add purchase-action purchase-action--primary" type="button" hidden>Добавить в сумку</button>
         <details class="size-guide product-size-guide" id="detail-size-guide" hidden>
           <summary class="purchase-action purchase-action--secondary">Размерная сетка S–XL</summary>
