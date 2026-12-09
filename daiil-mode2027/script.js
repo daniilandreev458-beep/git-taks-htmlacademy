@@ -114,7 +114,8 @@ document.querySelectorAll('.add-to-bag').forEach((button) => {
     if (card.dataset.sizeRequired === 'true' && !size) {
       if (sizeChoices) {
         sizeChoices.querySelector('.size-choices-hint').hidden = false;
-        sizeChoices.querySelector('input').focus();
+        sizeChoices.scrollIntoView({ block: 'center' });
+        sizeChoices.querySelector('input').focus({ preventScroll: true });
       } else {
         sizeSelect?.focus();
         showToast('Сначала выберите размер');

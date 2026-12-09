@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#080808">
   <title>Товар — daniil.mode2027</title>
   <script src="error-game.js?v=1"></script>
-  <link rel="stylesheet" href="styles.css?v=hoodie-sizes-v1">
+  <link rel="stylesheet" href="styles.css?v=hoodie-purchase-bar-v1">
   <script defer src="catalog.js"></script>
-  <script defer src="product.js?v=hoodie-sizes-v1"></script>
-  <script defer src="script.js?v=hoodie-sizes-v1"></script>
+  <script defer src="product.js?v=hoodie-purchase-bar-v1"></script>
+  <script defer src="script.js?v=hoodie-purchase-bar-v1"></script>
 </head>
 <body>
   <header class="topbar">
@@ -67,7 +67,10 @@
           </div>
           <p class="size-choices-hint" id="hoodie-size-hint" role="status" hidden>Выберите размер</p>
         </fieldset>
-        <button class="add-to-bag product-detail-add purchase-action purchase-action--primary" type="button" hidden>Добавить в сумку</button>
+        <div class="product-purchase" hidden>
+          <strong class="product-purchase-price"></strong>
+          <button class="add-to-bag product-detail-add purchase-action purchase-action--primary" type="button">Добавить в сумку</button>
+        </div>
         <details class="size-guide product-size-guide" id="detail-size-guide" hidden>
           <summary class="purchase-action purchase-action--secondary">Размерная сетка S–XL</summary>
           <p>Ориентировочные мерки тела в сантиметрах. Точные мерки изделия уточняйте у поддержки.</p>

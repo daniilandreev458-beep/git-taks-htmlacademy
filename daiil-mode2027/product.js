@@ -1,5 +1,5 @@
 const modelDetails = {
-  hoodie: { size: true, sizeButtons: true, care: 'Предварительная рекомендация: деликатная стирка при 30 °C. Следуйте инструкции на ярлыке изделия.' },
+  hoodie: { size: true, sizeButtons: true, mobilePurchaseBar: true, care: 'Предварительная рекомендация: деликатная стирка при 30 °C. Следуйте инструкции на ярлыке изделия.' },
   overshirt: { name: 'Рубашка-куртка «Переход»', description: 'Тёмная рубашка-куртка свободного кроя.' },
   tee: { size: true, care: 'Предварительная рекомендация: стирка при 30 °C с похожими цветами. Следуйте инструкции на ярлыке изделия.' },
   longsleeve: { name: 'Лонгслив «Первый слой»', description: 'Светлый лонгслив со свободной посадкой.' },
@@ -25,6 +25,7 @@ if (Object.hasOwn(modelDetails, modelId)) {
   const next = gallery.querySelector('.product-gallery-next');
   const positionLabel = gallery.querySelector('.product-gallery-position');
   const available = Number(model.price) > 0;
+  const price = available ? model.price.toLocaleString('ru-RU') + ' ₽' : 'Скоро в коллекции';
   document.title = model.name + ' — daniil.mode2027';
   view.dataset.productId = modelId;
   view.dataset.cover = model.image;
@@ -33,18 +34,22 @@ if (Object.hasOwn(modelDetails, modelId)) {
 
   view.querySelector('.product-name').textContent = model.name;
   view.querySelector('.product-description').textContent = model.description;
-  view.querySelector('.product-page-price').textContent = available ? model.price.toLocaleString('ru-RU') + ' ₽' : 'Скоро в коллекции';
+  view.querySelector('.product-page-price').textContent = price;
   view.querySelector('.product-page-care').textContent = model.care || 'Состав, размеры и цена появятся перед запуском.';
   const sizeGuide = view.querySelector('#detail-size-guide');
-  const addButton = view.querySelector('.product-detail-add');
-  view.querySelector('#detail-sizes').hidden = !model.size || model.sizeButtons;
+  const purchase = view.querySelector('.product-purchase');
+  view.querySelector('#detail-sizes').hidden = !model.size || model.sizeButtons === true;
   sizeGuide.hidden = !model.size;
-  addButton.hidden = !available;
+  purchase.hidden = !available;
+  if (available && model.mobilePurchaseBar) {
+    document.body.classList.add('has-mobile-purchase-bar');
+    purchase.querySelector('.product-purchase-price').textContent = price;
+  }
   if (model.sizeButtons) {
     const sizes = view.querySelector('.size-choices');
     const hint = sizes.querySelector('.size-choices-hint');
     sizes.hidden = false;
-    addButton.before(sizeGuide);
+    purchase.before(sizeGuide);
     sizes.addEventListener('change', () => { hint.hidden = true; });
   }
 
