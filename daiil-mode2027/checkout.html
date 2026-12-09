@@ -8,7 +8,7 @@
   <meta name="order-api-url" content="">
   <title>Оформление заказа — daniil.mode2027</title>
   <script src="error-game.js?v=1"></script>
-  <link rel="stylesheet" href="styles.css?v=checkout-summary-v1">
+  <link rel="stylesheet" href="styles.css?v=checkout-draft-v1">
 </head>
 <body class="bag-page-body checkout-page">
   <header class="bag-topbar">
@@ -42,10 +42,15 @@
           <button class="checkout-button form-submit purchase-action purchase-action--primary" type="submit" aria-describedby="checkout-submit-note" disabled>Заказать <span aria-hidden="true">↗</span></button>
           <p class="form-note" id="checkout-submit-note">Сайт подготовит письмо. Проверьте его и отправьте из почтового приложения.</p>
           <p id="checkout-hint" class="checkout-hint" role="status"></p>
-          <div id="checkout-actions" class="checkout-actions" hidden>
-            <a id="email-order" class="checkout-button">Отправить заказ по email <span aria-hidden="true">↗</span></a>
-            <button type="button" class="copy-order-button" id="copy-order">Скопировать данные заказа</button>
-          </div>
+          <section id="checkout-actions" class="checkout-actions" aria-labelledby="checkout-draft-title" hidden>
+            <h2 id="checkout-draft-title" tabindex="-1">Письмо готово к отправке</h2>
+            <p class="form-note">Откройте черновик, проверьте данные и нажмите «Отправить» в почтовом приложении.</p>
+            <div class="checkout-action-buttons">
+              <a id="email-order" class="purchase-action purchase-action--primary">Открыть письмо <span aria-hidden="true">↗</span></a>
+              <button type="button" class="purchase-action purchase-action--secondary" id="copy-order">Скопировать заказ</button>
+            </div>
+            <p id="checkout-copy-status" class="checkout-hint" role="status"></p>
+          </section>
         </div>
       </form>
     </div>
@@ -79,6 +84,6 @@
     <p class="store-footer-copy">© daniil.mode2027</p>
   </footer>
   <script src="catalog.js"></script>
-  <script src="checkout.js?v=checkout-summary-v1"></script>
+  <script src="checkout.js?v=checkout-draft-v1"></script>
 </body>
 </html>

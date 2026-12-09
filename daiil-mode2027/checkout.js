@@ -54,8 +54,10 @@ if (cart.length === 0) {
 }
 
 const actions = document.querySelector('#checkout-actions');
+const draftTitle = document.querySelector('#checkout-draft-title');
 const emailOrder = document.querySelector('#email-order');
 const copyOrder = document.querySelector('#copy-order');
+const copyStatus = document.querySelector('#checkout-copy-status');
 const customerFields = form.querySelectorAll('input, textarea');
 let draft = '';
 let lastPayload;
@@ -134,9 +136,11 @@ form.addEventListener('submit', async (event) => {
   draft = makeOrderDraft(customer);
   const subject = encodeURIComponent('Заказ — daniil.mode2027');
   emailOrder.href = 'mailto:' + supportEmail + '?subject=' + subject + '&body=' + encodeURIComponent(draft);
+  hint.textContent = '';
+  copyStatus.textContent = '';
   actions.hidden = false;
-  hint.textContent = 'Кнопка «Отправить заказ по email» откроет черновик. Отправьте его из почтового приложения.';
-  actions.scrollIntoView({ block: 'nearest' });
+  draftTitle.focus({ preventScroll: true });
+  actions.scrollIntoView({ block: 'center' });
 });
 
 form.addEventListener('input', () => {
@@ -149,11 +153,14 @@ form.addEventListener('input', () => {
 
 copyOrder.addEventListener('click', async () => {
   if (!draft) return;
+  const copiedDraft = draft;
   try {
-    await navigator.clipboard.writeText(draft);
-    hint.textContent = 'Данные заказа скопированы. Отправьте их на ' + supportEmail + '.';
+    await navigator.clipboard.writeText(copiedDraft);
+    if (draft !== copiedDraft) return;
+    copyStatus.textContent = 'Заказ скопирован. Отправьте его на ' + supportEmail + '.';
   } catch {
-    hint.textContent = 'Не удалось скопировать данные. Используйте кнопку «Отправить заказ по email».';
-    window.dmShowErrorGame?.(hint.textContent, hint);
+    if (draft !== copiedDraft) return;
+    copyStatus.textContent = 'Не удалось скопировать заказ. Нажмите «Открыть письмо».';
+    window.dmShowErrorGame?.(copyStatus.textContent, copyStatus);
   }
 });

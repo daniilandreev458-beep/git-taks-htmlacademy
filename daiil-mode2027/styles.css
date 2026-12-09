@@ -497,8 +497,8 @@ footer { border-top: 1px solid var(--line); }
 .checkout-count { display: block; color: #c4c0b7; font-size: 13px; }
 .checkout-overview .payment-note { padding: 12px 0; }
 .checkout-submit-area { display: grid; gap: 10px; }
-.checkout-submit-area :is(.form-note, .checkout-hint, .checkout-actions) { margin: 0; }
-.checkout-submit-area .checkout-hint:empty { margin: -10px 0 0; }
+.checkout-submit-area > :is(.form-note, .checkout-hint) { margin: 0; }
+.checkout-submit-area > .checkout-hint:empty { margin: -10px 0 0; }
 .customer-form { display: grid; gap: 22px; }
 .customer-form label { display: grid; gap: 9px; color: #a4a39d; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
 .customer-form input, .customer-form textarea { width: 100%; padding: 13px 14px; border: 1px solid #383835; border-radius: 0; background: #10100f; color: var(--ink); font: inherit; font-size: 12px; letter-spacing: 0; text-transform: none; resize: vertical; }
@@ -513,16 +513,19 @@ footer { border-top: 1px solid var(--line); }
 .checkout-items p { margin: 0 0 12px; color: #cfcec8; font-size: 12px; line-height: 1.6; }
 .checkout-items p:last-child { margin-bottom: 0; }
 .checkout-total { padding: 17px 0 0; }
-.checkout-actions { display: grid; gap: 12px; margin-top: 22px; }
+.checkout-actions { padding: clamp(14px, 4vw, 22px); border: 1px solid var(--purchase-outline); border-radius: var(--purchase-radius); background: var(--purchase-surface); }
 .checkout-actions[hidden] { display: none; }
-.checkout-actions .checkout-button { font-size: 12px; }
+.checkout-actions h2 { margin: 0 0 6px; font-size: clamp(18px, 4vw, 22px); line-height: 1.3; }
+.checkout-actions h2:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.checkout-actions .form-note, .checkout-actions .checkout-hint { margin: 0; }
+.checkout-actions .checkout-hint:not(:empty) { margin-top: 12px; overflow-wrap: anywhere; }
+.checkout-action-buttons { display: grid; gap: 8px; margin-top: 14px; }
+.checkout-action-buttons a { text-decoration: none; }
 .pay-button { width: 100%; padding: 16px 18px; border: 1px solid #4b493f; background: transparent; color: #d3c4a6; font: inherit; font-size: 12px; letter-spacing: .14em; cursor: pointer; transition: background .2s, color .2s; }
 .pay-button:hover { background: #d3c4a6; color: #111; }
 .payment-note { margin: 0; font-size: 12px; }
 .checkout-hint { margin: 16px 0 0; }
 .checkout-hint a { color: var(--accent); }
-.copy-order-button { width: 100%; min-height: 44px; padding: 13px 18px; border: 1px solid #494840; background: transparent; color: var(--ink); font: inherit; font-size: 12px; letter-spacing: .12em; cursor: pointer; transition: background .2s, color .2s; }
-.copy-order-button:hover { background: #e7e4dc; color: #141412; }
 .policy-link { color: #aaa9a2; font-size: 12px; letter-spacing: .1em; text-decoration: none; }
 .policy-link:hover { color: var(--ink); }
 .information-page { max-width: 860px; }
@@ -612,7 +615,7 @@ footer { border-top: 1px solid var(--line); }
   .checkout-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "overview" "form"; gap: 22px; }
   .checkout-order { padding: 17px; }
   .customer-form input, .customer-form textarea { font-size: 16px; }
-  .checkout-button, .copy-order-button, .pay-button { min-height: 48px; }
+  .checkout-button, .pay-button { min-height: 48px; }
   .cart-item { grid-template-columns: 64px minmax(0, 1fr); align-items: start; }
   .cart-item-controls { grid-column: 2; grid-template-columns: auto 1fr; justify-items: start; align-items: center; }
   .cart-item-controls .remove-item { grid-column: 1 / -1; }
@@ -739,7 +742,7 @@ footer > a:hover { color: var(--accent); }
 .customer-form input::placeholder, .customer-form textarea::placeholder { color: #949085; }
 .form-note, .checkout-hint, .payment-note, .checkout-items p, .payment-status p { color: #c4c0b7; font-size: 14px; line-height: 1.6; }
 .checkout-total + .payment-note { margin-top: 14px; }
-.checkout-button, .checkout-actions .checkout-button, .copy-order-button, .pay-button {
+.checkout-button, .pay-button {
   min-height: 48px;
   border-radius: 8px;
   font-size: 15px;
