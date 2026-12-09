@@ -8,7 +8,7 @@
   <meta name="order-api-url" content="">
   <title>Оформление заказа — daniil.mode2027</title>
   <script src="error-game.js?v=1"></script>
-  <link rel="stylesheet" href="styles.css?v=error-game-v1">
+  <link rel="stylesheet" href="styles.css?v=purchase-actions-v1">
 </head>
 <body class="bag-page-body checkout-page">
   <header class="bag-topbar">
@@ -29,7 +29,7 @@
         <label>Адрес пункта выдачи<textarea name="pickupAddress" autocomplete="street-address" rows="3" required maxlength="500" placeholder="Город, адрес и номер пункта выдачи"></textarea></label>
         <label>Telegram для связи<input name="telegram" required maxlength="64" placeholder="@username"></label>
         <p class="form-note">Проверьте данные заказа, затем отправьте письмо из своего почтового приложения.</p>
-        <button class="checkout-button form-submit" type="submit" disabled>Заказать <span aria-hidden="true">↗</span></button>
+        <button class="checkout-button form-submit purchase-action purchase-action--primary" type="submit" disabled>Заказать <span aria-hidden="true">↗</span></button>
         <p id="checkout-hint" class="checkout-hint" role="status">Заполните контакты и проверьте заказ.</p>
       </form>
       <aside class="checkout-order">
