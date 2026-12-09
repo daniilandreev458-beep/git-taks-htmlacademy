@@ -8,7 +8,7 @@
   <script src="error-game.js?v=1"></script>
   <link rel="stylesheet" href="styles.css?v=hoodie-purchase-bar-v1">
   <script defer src="catalog.js"></script>
-  <script defer src="product.js?v=hoodie-purchase-bar-v1"></script>
+  <script defer src="product.js?v=product-purchase-v2"></script>
   <script defer src="script.js?v=hoodie-purchase-bar-v1"></script>
 </head>
 <body>
@@ -52,25 +52,16 @@
         <h1 class="product-name"></h1>
         <p class="product-description"></p>
         <p class="product-page-price"></p>
-        <div class="product-options" id="detail-sizes" hidden>
-          <label class="size-picker"><span>Размер</span>
-            <select class="product-size"><option value="" selected disabled>Выбрать</option><option>S</option><option>M</option><option>L</option><option>XL</option></select>
-          </label>
-        </div>
-        <fieldset class="size-choices" aria-describedby="hoodie-size-hint" hidden>
+        <fieldset class="size-choices" aria-describedby="product-size-hint" hidden>
           <legend>Размер</legend>
           <div class="size-choices-row">
-            <label><input type="radio" name="hoodie-size" value="S"><span>S</span></label>
-            <label><input type="radio" name="hoodie-size" value="M"><span>M</span></label>
-            <label><input type="radio" name="hoodie-size" value="L"><span>L</span></label>
-            <label><input type="radio" name="hoodie-size" value="XL"><span>XL</span></label>
+            <label><input type="radio" name="product-size" value="S"><span>S</span></label>
+            <label><input type="radio" name="product-size" value="M"><span>M</span></label>
+            <label><input type="radio" name="product-size" value="L"><span>L</span></label>
+            <label><input type="radio" name="product-size" value="XL"><span>XL</span></label>
           </div>
-          <p class="size-choices-hint" id="hoodie-size-hint" role="status" hidden>Выберите размер</p>
+          <p class="size-choices-hint" id="product-size-hint" role="status" hidden>Выберите размер</p>
         </fieldset>
-        <div class="product-purchase" hidden>
-          <strong class="product-purchase-price"></strong>
-          <button class="add-to-bag product-detail-add purchase-action purchase-action--primary" type="button">Добавить в сумку</button>
-        </div>
         <details class="size-guide product-size-guide" id="detail-size-guide" hidden>
           <summary class="purchase-action purchase-action--secondary">Размерная сетка S–XL</summary>
           <p>Ориентировочные мерки тела в сантиметрах. Точные мерки изделия уточняйте у поддержки.</p>
@@ -84,6 +75,10 @@
             </tbody>
           </table>
         </details>
+        <div class="product-purchase" hidden>
+          <strong class="product-purchase-price"></strong>
+          <button class="add-to-bag product-detail-add purchase-action purchase-action--primary" type="button">Добавить в сумку</button>
+        </div>
         <p class="product-page-care"></p>
         <a class="product-back" href="privacy.html#returns">Условия возврата</a>
       </div>
