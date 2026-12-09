@@ -6,8 +6,14 @@ const itemsContainer = document.querySelector('#bag-items');
 const totalLabel = document.querySelector('#bag-total');
 const checkoutButton = document.querySelector('#checkout-button');
 const clearBagButton = document.querySelector('#clear-bag-button');
+const undoNotice = document.querySelector('#bag-undo-notice');
+const undoButton = document.querySelector('#undo-bag-button');
+const bagHeading = document.querySelector('#bag-heading');
 const toast = document.querySelector('.toast');
 let cartItems = readCart();
+let clearedItems;
+let undoTimer;
+let undoUntil;
 
 function readCart() {
   try {
@@ -146,11 +152,47 @@ function renderCart() {
   });
 }
 
+function closeUndoNotice() {
+  window.clearTimeout(undoTimer);
+  clearedItems = null;
+  if (document.activeElement === undoButton) bagHeading.focus({ preventScroll: true });
+  undoNotice.hidden = true;
+}
+
 clearBagButton.addEventListener('click', () => {
-  if (!cartItems.length || !saveCart([])) return;
+  const previousCart = readCart();
+  if (!previousCart.length || !saveCart([])) return;
   cartItems = [];
-  document.querySelector('#bag-heading').focus({ preventScroll: true });
+  clearedItems = previousCart;
+  undoUntil = Date.now() + 8000;
+  undoNotice.hidden = false;
+  undoButton.focus();
+  undoTimer = window.setTimeout(closeUndoNotice, 8000);
   renderCart();
+});
+
+undoButton.addEventListener('click', () => {
+  if (!clearedItems || Date.now() >= undoUntil) {
+    closeUndoNotice();
+    return;
+  }
+  try {
+    if (localStorage.getItem(storageKey) !== '[]') {
+      closeUndoNotice();
+      cartItems = readCart();
+      renderCart();
+      return;
+    }
+  } catch {
+    showToast('Не удалось проверить сохранённую сумку.');
+    window.dmShowErrorGame?.('Не удалось проверить сохранённую сумку.');
+    return;
+  }
+  if (!saveCart(clearedItems)) return;
+  cartItems = clearedItems;
+  closeUndoNotice();
+  renderCart();
+  showToast('Товары возвращены в сумку');
 });
 
 checkoutButton.addEventListener('click', () => {
@@ -159,7 +201,8 @@ checkoutButton.addEventListener('click', () => {
 });
 
 window.addEventListener('storage', (event) => {
-  if (event.key === storageKey) {
+  if (event.key === storageKey || event.key === null) {
+    closeUndoNotice();
     cartItems = readCart();
     renderCart();
   }

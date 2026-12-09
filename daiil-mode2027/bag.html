@@ -7,7 +7,7 @@
   <meta name="description" content="Сумка daniil.mode2027 — ваш выбор из Drop 01.">
   <title>Сумка — daniil.mode2027</title>
   <script src="error-game.js?v=1"></script>
-  <link rel="stylesheet" href="styles.css?v=purchase-actions-v2">
+  <link rel="stylesheet" href="styles.css?v=undo-bag-v1">
 </head>
 <body class="bag-page-body">
   <header class="bag-topbar">
@@ -31,6 +31,10 @@
       <div class="cart-items" id="bag-items" aria-live="polite"></div>
       <aside class="cart-summary">
         <div class="cart-total-row"><span>ИТОГО</span><strong id="bag-total">0 ₽</strong></div>
+        <div class="bag-undo-notice" id="bag-undo-notice" hidden>
+          <span role="status">Сумка очищена</span>
+          <button class="purchase-action purchase-action--secondary" id="undo-bag-button" type="button">Отменить</button>
+        </div>
         <p>Продолжите оформление: заполните контакты и укажите адрес пункта выдачи.</p>
         <button class="checkout-button purchase-action purchase-action--primary" id="checkout-button" type="button" disabled>Оформить заказ <span aria-hidden="true">↗</span></button>
         <button class="clear-bag-button purchase-action purchase-action--secondary" id="clear-bag-button" type="button" hidden>Очистить сумку</button>
@@ -67,6 +71,6 @@
   </footer>
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="catalog.js"></script>
-  <script src="bag.js?v=error-game-v1"></script>
+  <script src="bag.js?v=undo-bag-v1"></script>
 </body>
 </html>
