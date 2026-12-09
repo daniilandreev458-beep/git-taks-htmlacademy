@@ -3,6 +3,11 @@ const form = document.querySelector('#customer-form');
 const submit = form.querySelector('button[type="submit"]');
 const itemsNode = document.querySelector('#checkout-items');
 const totalNode = document.querySelector('#checkout-total');
+const countNode = document.querySelector('#checkout-count');
+const summary = document.querySelector('#checkout-summary');
+const narrowScreen = window.matchMedia('(max-width: 760px)');
+summary.open = !narrowScreen.matches;
+narrowScreen.addEventListener('change', (event) => { summary.open = !event.matches; });
 const hint = document.querySelector('#checkout-hint');
 const supportEmail = 'gorinich589@gmail.com';
 const formatPrice = (value) => Number(value).toLocaleString('ru-RU') + ' ₽';
@@ -38,11 +43,13 @@ for (const item of cart) {
   itemsNode.append(row);
 }
 totalNode.textContent = formatPrice(cart.reduce((sum, item) => sum + item.price * item.quantity, 0));
+const unitCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+const itemWord = { one: 'товар', few: 'товара', many: 'товаров' }[new Intl.PluralRules('ru').select(unitCount)] || 'товаров';
+countNode.textContent = unitCount + ' ' + itemWord;
 
 if (cart.length === 0) {
   hint.textContent = 'Сумка пуста. Добавьте вещи из каталога.';
 } else {
-  hint.textContent = 'Проверьте состав заказа и контакты перед отправкой.';
   submit.disabled = false;
 }
 
