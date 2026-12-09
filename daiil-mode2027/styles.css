@@ -860,7 +860,7 @@ footer > a:hover { color: var(--accent); }
 .purchase-action--primary:disabled > span { color: currentColor; }
 .purchase-action--secondary { background: var(--purchase-surface); color: var(--ink); }
 .purchase-action:is(.product-detail-add, .clear-bag-button) { justify-content: center; }
-.size-guide > .purchase-action { padding: 9px var(--purchase-padding); border-bottom-color: var(--purchase-outline); font-size: 15px; letter-spacing: normal; }
+.size-guide > .purchase-action { min-height: var(--purchase-height); padding: 9px var(--purchase-padding); border-bottom-color: var(--purchase-outline); font-size: 15px; letter-spacing: normal; }
 .size-guide > .purchase-action::-webkit-details-marker { display: none; }
 @media (hover: hover) {
   .purchase-action--primary:hover:not(:disabled) { background: var(--purchase-fill-hover); color: var(--purchase-ink); }
