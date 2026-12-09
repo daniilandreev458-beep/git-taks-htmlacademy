@@ -1,5 +1,6 @@
 const filterButtons = document.querySelectorAll('.category');
 const cards = document.querySelectorAll('.product-card');
+const catalogGroups = document.querySelectorAll('.catalog-group');
 const menuButton = document.querySelector('.menu-toggle');
 const bagCount = document.querySelector('.bag-count');
 const bagButton = document.querySelector('.bag-button');
@@ -67,6 +68,9 @@ filterButtons.forEach((button) => {
     cards.forEach((card) => {
       card.hidden = filter !== 'all' && card.dataset.category !== filter;
     });
+    catalogGroups.forEach((group) => {
+      group.hidden = !group.querySelector('.product-card:not([hidden])');
+    });
   });
 });
 
@@ -127,7 +131,7 @@ document.querySelectorAll('.add-to-bag').forEach((button) => {
       id: card.dataset.productId,
       size,
       color,
-      name: card.querySelector('h3, .product-name').textContent.trim(),
+      name: card.querySelector('h3, h4, .product-name').textContent.trim(),
       description: card.querySelector('.product-meta p, .product-description').textContent.trim(),
       price: Number(card.dataset.price),
       quantity: 1,
