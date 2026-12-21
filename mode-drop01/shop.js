@@ -197,12 +197,57 @@ function markSize(){
 function sizes(cat){
  show('sizes','Таблица размеров',measures.map((rows,i)=>cat&&cat!==i+1?'':'<h3>'+cats[i+1]+'</h3><table>'+rows.map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('')+'</table>').join('')+'<p>Измерьте обхваты по телу, длину стопы — от пятки до большого пальца. Если вы между размерами, выбирайте больший. Мерки для демоверсии ориентировочные.</p>',guide)
 }
+const closeups=['Молния','Кант и швы','Сетка и шнуровка','Карман и заклёпки','Горловина','Вязка и манжета','Клапан кармана','Кожа и шнуровка','Строчка козырька']
+function productGallery(i){
+ const names=['Основной вид','Вид сзади',closeups[i]]
+ const shots=['front','back','macro'].map(view=>pic(i,'big '+view))
+ return `<section class="productGallery" aria-label="Фотографии товара">
+  <button class="detail" data-a="zoom" aria-pressed="false">${shots[0]}<span class="zoomLabel">Рассмотреть логотип</span></button>
+  <div class="thumbnails">${shots.map((shot,n)=>`<button data-a="shot" data-id="${n}" aria-pressed="${n===0}" aria-label="${names[n]}">${shot}</button>`).join('')}
+  <span aria-live="polite">1 / 3</span></div></section>`
+}
+function selectPhoto(n){
+ const thumbs=[...panel.querySelectorAll('[data-a="shot"]')]
+ const selected=thumbs[n]
+ const main=panel.querySelector('.detail')
+ main.setAttribute('aria-pressed','false')
+ main.querySelector('.photo').replaceWith(selected.firstElementChild.cloneNode(true))
+ main.querySelector('.zoomLabel').textContent=n?'Увеличить':'Рассмотреть логотип'
+ thumbs.forEach(t=>t.setAttribute('aria-pressed',String(t===selected)))
+ panel.querySelector('.thumbnails span[aria-live]').textContent=(n+1)+' / '+thumbs.length
+}
+function setupPhotos(){
+ const gallery=panel.querySelector('.productGallery')
+ const main=gallery.querySelector('.detail')
+ function step(delta){
+  const index=Number(gallery.querySelector('[data-a="shot"][aria-pressed=true]').dataset.id)
+  selectPhoto((index+delta+3)%3)
+ }
+ gallery.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  step(e.key==='ArrowRight'?1:-1)
+  if(e.target!==main)gallery.querySelector('[data-a="shot"][aria-pressed=true]').focus({preventScroll:true})
+ })
+ let start
+ main.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true})
+ main.addEventListener('touchcancel',()=>{start=null})
+ main.addEventListener('touchend',e=>{
+  if(!start)return
+  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+  start=null
+  if(Math.abs(dx)<38||Math.abs(dx)<Math.abs(dy)*1.3)return
+  if(e.cancelable)e.preventDefault()
+  step(dx<0?1:-1)
+ },{passive:false})
+}
 function product(i){
  current=i
  const g=goods[i]
  size=g.sizes.length===1?'OS':''
- const detail=`<button class="detail" data-a="zoom" aria-pressed="false">${pic(i,'big')}<span class="zoomLabel">Рассмотреть логотип</span></button>`
+ const detail=productGallery(i)
  show('product',g.name,detail+'<div class="row"><strong>'+money(g.price)+'</strong>'+btn('fav',icon('heart')+' Избранное','',i)+'</div><p>'+g.color+' · DM-0'+(i+1)+'</p><p>'+g.desc+'</p><div class="row"><b>Размер</b>'+btn('guide','Таблица размеров','link')+'</div><div class="options">'+g.sizes.map(s=>btn('size',s,s===size?'on':'',s)).join('')+'</div><div role="alert"></div>'+btn('add','Добавить в корзину','primary')+btn('delivery','Доставка и возврат','link'))
+ setupPhotos()
  sync()
 }
 const mini=g=>'<div class="row mini">'+btn('product',pic(g.id)+g.name,'',g.id)+money(g.price)+'</div>'
@@ -302,10 +347,11 @@ document.addEventListener('click',e=>{
  const choices=atelierCodes.filter(k=>'error-'+k!==page)
  navigate('error-'+choices[Math.floor(Math.random()*choices.length)])
  break}
+ case 'shot':selectPhoto(i);break
  case 'zoom':{
  const zoomed=b.getAttribute('aria-pressed')!=='true'
  b.setAttribute('aria-pressed',String(zoomed))
- b.querySelector('.zoomLabel').textContent=zoomed?'Весь товар':'Рассмотреть логотип'
+ b.querySelector('.zoomLabel').textContent=zoomed?'Уменьшить':b.querySelector('.front')?'Рассмотреть логотип':'Увеличить'
  break}
  case 'close':dismiss(b.closest('dialog'));break
  case 'top':scrollTo(0,0);break
