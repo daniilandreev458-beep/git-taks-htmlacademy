@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>daniil.mode2027 — Drop 01</title>
+<meta name="theme-color" content="#faf9f5">
+<link rel="stylesheet" href="style.css"><script defer src="shop.js"></script></head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header>
+<nav aria-label="Разделы"><button data-a="catalog" aria-label="Каталог"><i data-icon="menu"></i><span>Каталог</span></button><button data-a="new">Новинки</button><button data-a="about">О бренде</button></nav>
+<a class="logo" translate="no" href="#home" aria-label="daniil.mode2027 — на главную">daniil.mode<sup>2027</sup></a>
+<nav><button data-a="search" aria-label="Поиск"><i data-icon="search"></i></button><button data-a="favorites" aria-label="Избранное"><i data-icon="heart"></i></button><button data-a="cart" aria-label="Корзина"><i data-icon="bag"></i><span id="count">0</span></button></nav>
+</header>
+<main id="main" tabindex="-1">
+<div id="atelierPage" hidden></div>
+<div id="storefront">
+<section class="hero">
+<div class="copy"><div class="label">
+<svg class="thread-star" viewBox="0 0 48 36" aria-hidden="true">
+ <g transform="rotate(-24 24 18)">
+  <ellipse cx="24" cy="18" rx="23" ry="6.8" stroke="currentColor" stroke-width="1.45" fill="none"/>
+  <circle cx="4.3" cy="21.5" r="2.35" fill="currentColor" stroke="none"/>
+ </g>
+ <path fill="currentColor" stroke="none" d="M24 1C25.6 14 27 16 38 18C27 20 25.6 22 24 35C22.4 22 21 20 10 18C21 16 22.4 14 24 1Z"/>
+</svg>Весна — лето 2027</div>
+<h1>DROP 01</h1>
+<button class="cta" data-a="all">Смотреть коллекцию <i data-icon="arrow"></i></button></div>
+<button class="spot one" data-a="product" data-id="0" aria-label="Открыть худи">+</button>
+<button class="spot two" data-a="product" data-id="1" aria-label="Открыть ветровку">+</button>
+</section>
+<section id="catalog" tabindex="-1">
+<div class="bar"><h2>Каталог<sup id="total" aria-live="polite"></sup></h2>
+<div id="tabs" role="group" aria-label="Категории товаров"></div>
+<label class="sort"><i data-icon="sort"></i><span>Сортировка</span><select id="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="1">Сначала дешевле</option><option value="-1">Сначала дороже</option><option value="new">Сначала новые</option></select></label></div>
+<div class="grid" id="list"></div></section>
+</div>
+</main>
+<footer>
+ <div class="footerBrand">
+  <strong translate="no">daniil.mode2027</strong>
+  <div class="telegramLinks">
+   <a class="tgChannel" href="https://t.me/c/5682680804/5" rel="noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10.5 22 3l-4 18-7-5.5-3 2.8-.4-5.5L2 10.5Z"/><path d="m7.6 12.8 9.5-6-6.1 8.7"/></svg>
+    <span>Telegram-канал<small>Для подписчиков</small></span>
+   </a>
+   <a class="tgBot" href="https://t.me/daniil_mode2027_bot?start=site" rel="noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18a9 9 0 1 1 4 2.5L3 22Z"/><path d="M8 11.5h.2m3.7 0h.2m3.7 0h.2" stroke-width="2.4"/></svg>
+    <span>Бот поддержки</span>
+   </a>
+  </div>
+ </div>
+ <button data-a="about">О бренде</button><button data-a="sizes">Таблица размеров</button><button data-a="delivery">Доставка и возврат</button><button data-a="sources">Источники</button><button data-a="errors">Страницы ошибок</button><button data-a="top">Наверх ↑</button>
+</footer>
+<dialog id="panel" aria-labelledby="heading"></dialog><dialog id="guide" aria-label="Таблица размеров"></dialog>
+<template id="license"><pre>Copyright 2019 The Golos Text Project Authors (https://github.com/googlefonts/golos-text)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre></template>
+</body></html>
+

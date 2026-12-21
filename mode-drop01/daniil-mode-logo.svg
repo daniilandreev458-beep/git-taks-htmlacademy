@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" color="#151515" viewBox="0 0 48 36" role="img" aria-label="daniil.mode2027">
+ <g transform="rotate(-24 24 18)">
+  <ellipse cx="24" cy="18" rx="23" ry="6.8" stroke="currentColor" stroke-width="1.45" fill="none"/>
+  <circle cx="4.3" cy="21.5" r="2.35" fill="currentColor" stroke="none"/>
+ </g>
+ <path fill="currentColor" stroke="none" d="M24 1C25.6 14 27 16 38 18C27 20 25.6 22 24 35C22.4 22 21 20 10 18C21 16 22.4 14 24 1Z"/>
+</svg>
