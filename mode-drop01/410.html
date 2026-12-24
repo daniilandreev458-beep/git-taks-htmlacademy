@@ -1,18 +1,27 @@
 <!doctype html>
 <html lang="ru"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>daniil.mode2027 — Drop 01</title>
+<meta name="description" content="daniil.mode2027 · Drop 01. Одежда, обувь и аксессуары. Демонстрация коллекции без заказов и оплаты.">
+<link rel="icon" href="daniil-mode-logo.svg" type="image/svg+xml">
+<link rel="preload" href="golos-text.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="hero.png" as="image" fetchpriority="high">
 <meta name="theme-color" content="#faf9f5">
-<link rel="stylesheet" href="style.css"><script defer src="shop.js"></script></head>
+<link rel="stylesheet" href="style.css?v=lookbook3"><script defer src="shop.js?v=lookbook3"></script></head>
 <body data-error="410">
 <a class="skip" href="#main">К содержанию</a>
 <header>
-<nav aria-label="Разделы"><button data-a="catalog" aria-label="Каталог"><i data-icon="menu"></i><span>Каталог</span></button><button data-a="new">Новинки</button><button data-a="about">О бренде</button></nav>
+<nav aria-label="Разделы"><button class="menuToggle" data-a="menu" aria-label="Меню" aria-haspopup="dialog"><i data-icon="menu"></i></button><button data-a="catalog" aria-label="Каталог"><i data-icon="menu"></i><span>Каталог</span></button><button data-a="new">Новинки</button><button data-a="lookbook" translate="no">Lookbook</button><button data-a="about">О бренде</button></nav>
 <a class="logo" translate="no" href="#home" aria-label="daniil.mode2027 — на главную">daniil.mode<sup>2027</sup></a>
-<nav><button data-a="search" aria-label="Поиск"><i data-icon="search"></i></button><button data-a="favorites" aria-label="Избранное"><i data-icon="heart"></i></button><button data-a="cart" aria-label="Корзина"><i data-icon="bag"></i><span id="count">0</span></button></nav>
+<nav aria-label="Покупки"><button data-a="search" aria-label="Поиск"><i data-icon="search"></i></button><button data-a="favorites" aria-label="Избранное"><i data-icon="heart"></i></button><button data-a="cart" aria-label="Корзина"><i data-icon="bag"></i><span id="count">0</span></button></nav>
 </header>
 <main id="main" tabindex="-1">
 <div id="atelierPage" hidden></div>
+<section id="lookbook" aria-labelledby="lookTitle" hidden>
+ <div class="lookBar"><h1 id="lookTitle" tabindex="-1" translate="no">Lookbook</h1>
+ <div id="looks" role="group" aria-label="Выбор образа"></div></div>
+ <div id="outfit"></div>
+</section>
 <div id="storefront">
 <section class="hero">
 <div class="copy"><div class="label">
@@ -24,15 +33,17 @@
  <path fill="currentColor" stroke="none" d="M24 1C25.6 14 27 16 38 18C27 20 25.6 22 24 35C22.4 22 21 20 10 18C21 16 22.4 14 24 1Z"/>
 </svg>Весна — лето 2027</div>
 <h1>DROP 01</h1>
-<button class="cta" data-a="all">Смотреть коллекцию <i data-icon="arrow"></i></button></div>
+<div class="heroActions"><button class="cta" data-a="all">Смотреть коллекцию</button><button class="lookLink" data-a="lookbook" translate="no">Lookbook</button></div></div>
 <button class="spot one" data-a="product" data-id="0" aria-label="Открыть худи">+</button>
 <button class="spot two" data-a="product" data-id="1" aria-label="Открыть ветровку">+</button>
 </section>
 <section id="catalog" tabindex="-1">
 <div class="bar"><h2>Каталог<sup id="total" aria-live="polite"></sup></h2>
 <div id="tabs" role="group" aria-label="Категории товаров"></div>
-<label class="sort"><i data-icon="sort"></i><span>Сортировка</span><select id="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="1">Сначала дешевле</option><option value="-1">Сначала дороже</option><option value="new">Сначала новые</option></select></label></div>
-<div class="grid" id="list"></div></section>
+<div class="tools">
+<label class="fit"><span>Размер</span><i data-icon="down"></i><select id="fit" aria-label="Фильтр по размеру"></select></label>
+<label class="sort"><i data-icon="sort"></i><span>Сортировка</span><select id="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="1">Сначала дешевле</option><option value="-1">Сначала дороже</option><option value="new">Сначала новые</option></select></label></div></div>
+<div id="catalogStatus" role="status" class="sr"></div><div class="grid" id="list"></div></section>
 </div>
 </main>
 <footer>
@@ -41,7 +52,7 @@
   <div class="telegramLinks">
    <a class="tgChannel" href="https://t.me/c/5682680804/5" rel="noreferrer">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10.5 22 3l-4 18-7-5.5-3 2.8-.4-5.5L2 10.5Z"/><path d="m7.6 12.8 9.5-6-6.1 8.7"/></svg>
-    <span>Telegram-канал<small>Для подписчиков</small></span>
+    <span>Telegram-канал<small>Пост для подписчиков</small></span>
    </a>
    <a class="tgBot" href="https://t.me/daniil_mode2027_bot?start=site" rel="noreferrer">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18a9 9 0 1 1 4 2.5L3 22Z"/><path d="M8 11.5h.2m3.7 0h.2m3.7 0h.2" stroke-width="2.4"/></svg>
@@ -49,9 +60,9 @@
    </a>
   </div>
  </div>
- <button data-a="about">О бренде</button><button data-a="sizes">Таблица размеров</button><button data-a="delivery">Доставка и возврат</button><button data-a="sources">Источники</button><button data-a="errors">Страницы ошибок</button><button data-a="top">Наверх ↑</button>
+ <button data-a="lookbook" translate="no">Lookbook</button><button data-a="about">О бренде</button><button data-a="sizes">Таблица размеров</button><button data-a="delivery">Доставка и возврат</button><button data-a="sources">Источники</button><button data-a="errors">Страницы ошибок</button><button data-a="top">Наверх</button>
 </footer>
-<dialog id="panel" aria-labelledby="heading"></dialog><dialog id="guide" aria-label="Таблица размеров"></dialog>
+<div class="sr" id="notice" role="status"></div><dialog id="panel" aria-labelledby="heading"></dialog><dialog id="guide" aria-label="Таблица размеров"></dialog>
 <template id="license"><pre>Copyright 2019 The Golos Text Project Authors (https://github.com/googlefonts/golos-text)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -146,4 +157,3 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 </pre></template>
 </body></html>
-
